@@ -1,0 +1,1165 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePath | JobFinder</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/jobfinder.css}">
+    <link rel="stylesheet" th:href="@{/css/student-preferences.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer th:src="@{/js/student-preferences.js}"></script>
+
+    <style>
+        .job-source-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 12px 0;
+            font-size: 12px;
+            color: #777184;
+        }
+
+        .job-original-link,
+        .job-source-details a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #7657bd;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 5px 0 12px;
+        }
+
+        .job-original-link:hover,
+        .job-source-details a:hover {
+            text-decoration: underline;
+        }
+
+        .job-source-details {
+            margin: 14px 0;
+            font-size: 13px;
+            color: #777184;
+        }
+
+        .job-source-details p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <div>
+                <h2>FuturePath</h2>
+                <p>Student Career Companion</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">STUDENT VIEW</div>
+
+        <nav class="navigation">
+            <a th:href="@{/student/dashboard}" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a th:href="@{/student/mindlift}" class="nav-item">
+                <i data-lucide="sparkles"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a th:href="@{/student/course-finder}" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a th:href="@{/student/college-finder}" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>College Finder</span>
+            </a>
+
+            <a th:href="@{/student/jobfinder}" class="nav-item active">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a th:href="@{/student/profile}" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a th:href="@{/student/settings}" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a th:href="@{/student/logout}" class="nav-item logout">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR CAREER JOURNEY</p>
+                <h1>JobFinder</h1>
+                <p class="muted topbar-subtitle">
+                    Explore opportunities and take your next step.
+                </p>
+            </div>
+
+            <a th:href="@{/student/profile}"
+               class="profile-button"
+               th:text="${#strings.substring(studentName, 0, 1).toUpperCase()}">
+                S
+            </a>
+        </header>
+
+        <section class="content job-content">
+
+            <section class="job-hero">
+                <div>
+                    <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+                    <h2>Find opportunities.<br>Build your future.</h2>
+                    <p>
+                        Discover graduate opportunities and professional
+                        careers that match your interests.
+                    </p>
+                </div>
+
+                <div class="job-hero-icon">
+                    <i data-lucide="briefcase-business"></i>
+                </div>
+            </section>
+
+            <section class="job-stats">
+                <div class="job-stat-card">
+                    <div class="job-stat-icon">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <div>
+                        <p>Available Jobs</p>
+                        <h3 id="availableCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="job-stat-card">
+                    <div class="job-stat-icon">
+                        <i data-lucide="bookmark"></i>
+                    </div>
+                    <div>
+                        <p>Saved Jobs</p>
+                        <h3 id="savedCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="job-stat-card">
+                    <div class="job-stat-icon">
+                        <i data-lucide="clipboard-check"></i>
+                    </div>
+                    <div>
+                        <p>Tracked Applications</p>
+                        <h3 id="applicationCount">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="job-search-section">
+                <div>
+                    <h2>Explore opportunities</h2>
+                    <p>Search for jobs that fit your goals.</p>
+                </div>
+
+                <div class="job-search">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="jobSearch"
+                           placeholder="Search job title, company, or keyword..."
+                           autocomplete="off">
+                    <button type="button" id="searchButton">
+                        Search
+                    </button>
+                </div>
+            </section>
+
+            <div class="job-tabs">
+                <button class="job-tab active" data-view="jobs">
+                    <i data-lucide="briefcase"></i>
+                    Browse Jobs
+                </button>
+
+                <button class="job-tab" data-view="saved">
+                    <i data-lucide="bookmark"></i>
+                    Saved Jobs
+                </button>
+
+                <button class="job-tab" data-view="applications">
+                    <i data-lucide="clipboard-list"></i>
+                    My Applications
+                </button>
+            </div>
+
+            <section id="browseSection">
+                <div class="category-heading">
+                    <h3>Browse by category</h3>
+                    <button id="clearFilters" type="button">
+                        Clear filters
+                    </button>
+                </div>
+
+                <div class="category-list" id="categoryList">
+                    <button class="category-chip active"
+                            data-category="all">
+                        All Jobs
+                    </button>
+                </div>
+
+                <div class="results-heading">
+                    <div>
+                        <h2 id="resultsTitle">After College Careers</h2>
+                        <p id="resultsSubtitle">
+                            Explore graduate and professional job opportunities.
+                        </p>
+                    </div>
+
+                    <select id="jobSort" aria-label="Sort jobs">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="title">Job title A-Z</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="jobGrid" class="job-grid">
+                <div class="job-loading">
+                    <span class="loading-spinner"></span>
+                    <p>Loading opportunities...</p>
+                </div>
+            </section>
+
+            <section id="savedSection" class="hidden">
+                <div class="results-heading">
+                    <div>
+                        <h2>Your saved jobs</h2>
+                        <p>Opportunities you bookmarked for later.</p>
+                    </div>
+                </div>
+                <div id="savedGrid" class="job-grid"></div>
+            </section>
+
+            <section id="applicationsSection" class="hidden">
+                <div class="results-heading">
+                    <div>
+                        <h2>My Applications</h2>
+                        <p>Keep track of your career opportunities.</p>
+                    </div>
+                </div>
+                <div id="applicationsList"></div>
+            </section>
+
+            <footer>
+                © 2026 FuturePath. All Rights Reserved.
+            </footer>
+        </section>
+    </main>
+</div>
+
+<div class="job-modal-overlay hidden" id="jobModal">
+    <div class="job-modal">
+
+        <button class="modal-close" id="closeModal"
+                aria-label="Close job details">
+            <i data-lucide="x"></i>
+        </button>
+
+        <div class="modal-category" id="modalCategory">CATEGORY</div>
+        <h2 id="modalTitle">Job Title</h2>
+        <p class="modal-company" id="modalCompany">Company</p>
+
+        <div class="modal-meta">
+            <span><i data-lucide="map-pin"></i><span id="modalLocation"></span></span>
+            <span><i data-lucide="clock"></i><span id="modalType"></span></span>
+            <span><i data-lucide="monitor"></i><span id="modalArrangement"></span></span>
+        </div>
+
+        <div class="modal-salary" id="modalSalary"></div>
+        <div class="job-source-details" id="modalSourceDetails"></div>
+
+        <div class="modal-divider"></div>
+
+        <h3>Job Description</h3>
+        <p id="modalDescription" class="modal-description"></p>
+
+        <h3>Qualifications</h3>
+        <p id="modalQualifications" class="modal-description"></p>
+
+        <div class="modal-actions">
+            <button class="secondary-job-button" id="modalSave">
+                <i data-lucide="bookmark"></i>
+                Save Job
+            </button>
+
+            <button class="primary-job-button" id="modalTrack">
+                Track Application
+            </button>
+        </div>
+
+        <p class="modal-note">
+            Tracking a job here records your application progress.
+            It does not submit an application to the employer.
+        </p>
+
+        <a id="externalApplyLink" class="external-apply-link hidden"
+           target="_blank" rel="noopener noreferrer">
+            Visit employer application page
+            <i data-lucide="external-link"></i>
+        </a>
+    </div>
+</div>
+
+<div id="jobToast" class="job-toast" role="status" aria-live="polite"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const API = {
+        jobs: "/api/jobs",
+        saved: "/api/jobs/saved",
+        applications: "/api/jobs/applications"
+    };
+
+    let allJobs = [];
+    let savedJobs = [];
+    let applications = [];
+    let selectedCategory = "all";
+    let currentView = "jobs";
+    let selectedJob = null;
+    let toastTimer;
+
+    const jobGrid = document.getElementById("jobGrid");
+    const savedGrid = document.getElementById("savedGrid");
+    const applicationsList = document.getElementById("applicationsList");
+    const searchInput = document.getElementById("jobSearch");
+    const sortSelect = document.getElementById("jobSort");
+    const modal = document.getElementById("jobModal");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function notify(message, type = "success") {
+        const toast = document.getElementById("jobToast");
+        toast.textContent = message;
+        toast.className = "job-toast show " + type;
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.className = "job-toast";
+        }, 3000);
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                "Accept": "application/json",
+                ...(options.headers || {})
+            }
+        });
+
+        if (response.status === 401) {
+            notify("Your session has expired. Please log in again.", "error");
+            setTimeout(() => {
+                window.location.href = "/student/login";
+            }, 1500);
+            throw new Error("Unauthorized");
+        }
+
+        const contentType = response.headers.get("content-type") || "";
+        let result = null;
+
+        if (contentType.includes("application/json")) {
+            result = await response.json();
+        } else {
+            result = await response.text();
+        }
+
+        if (!response.ok) {
+            const message = typeof result === "string"
+                ? result
+                : result?.message || "The request could not be completed.";
+
+            throw new Error(message);
+        }
+
+        return result;
+    }
+
+    function jobFromSaved(item) {
+        return item?.job || item;
+    }
+
+    function getJobId(job) {
+        return Number(job?.id);
+    }
+
+    function safeExternalUrl(value) {
+        if (!value) return "";
+
+        try {
+            const parsed = new URL(value, window.location.origin);
+
+            return ["http:", "https:"].includes(parsed.protocol)
+                ? parsed.href
+                : "";
+        } catch {
+            return "";
+        }
+    }
+
+    function getSourceLabel(job) {
+        const source = job?.externalSource || job?.source || "Employer listing";
+        return String(source).replaceAll("_", " ");
+    }
+
+    function isSaved(jobId) {
+        return savedJobs.some(item =>
+            getJobId(jobFromSaved(item)) === Number(jobId)
+        );
+    }
+
+    function getApplication(jobId) {
+        return applications.find(item =>
+            getJobId(item?.job) === Number(jobId)
+        );
+    }
+
+    function updateStats() {
+        document.getElementById("availableCount").textContent = allJobs.length;
+        document.getElementById("savedCount").textContent = savedJobs.length;
+        document.getElementById("applicationCount").textContent = applications.length;
+    }
+
+    function refreshIcons() {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
+
+    function showEmpty(container, title, message) {
+        container.innerHTML = `
+            <div class="job-empty">
+                <div class="empty-icon">
+                    <i data-lucide="briefcase-business"></i>
+                </div>
+                <h3>${escapeHTML(title)}</h3>
+                <p>${escapeHTML(message)}</p>
+            </div>
+        `;
+        refreshIcons();
+    }
+
+    function createJobCard(job) {
+        const id = getJobId(job);
+        const saved = isSaved(id);
+        const tracked = getApplication(id);
+        const originalUrl = safeExternalUrl(
+            job.sourcePostUrl || job.applicationUrl
+        );
+
+        return `
+            <article class="job-card">
+                <div class="job-card-top">
+                    <div class="company-avatar">
+                        ${escapeHTML((job.company || "C").trim().charAt(0).toUpperCase())}
+                    </div>
+
+                    <button class="save-icon ${saved ? "saved" : ""}"
+                            data-save="${id}"
+                            title="${saved ? "Remove saved job" : "Save job"}"
+                            aria-label="${saved ? "Remove saved job" : "Save job"}">
+                        <i data-lucide="${saved ? "bookmark-check" : "bookmark"}"></i>
+                    </button>
+                </div>
+
+                <div class="job-card-category">
+                    ${escapeHTML(job.category || "General")}
+                </div>
+
+                <h3>${escapeHTML(job.title || "Untitled position")}</h3>
+                <p class="company-name">
+                    ${escapeHTML(job.company || "Company not specified")}
+                </p>
+
+                <div class="job-card-meta">
+                    <span>
+                        <i data-lucide="map-pin"></i>
+                        ${escapeHTML(job.location || "Location not specified")}
+                    </span>
+                    <span>
+                        <i data-lucide="clock"></i>
+                        ${escapeHTML(job.jobType || "Not specified")}
+                    </span>
+                    <span>
+                        <i data-lucide="monitor"></i>
+                        ${escapeHTML(job.workArrangement || "Not specified")}
+                    </span>
+                </div>
+
+                <p class="job-salary">
+                    ${escapeHTML(job.salary || "Salary not specified")}
+                </p>
+
+                <div class="job-source-row">
+                    <span>Source: ${escapeHTML(getSourceLabel(job))}</span>
+                    <span>Posted: ${job.sourcePostedAt
+                        ? escapeHTML(formatDate(job.sourcePostedAt))
+                        : "Date unavailable"}</span>
+                </div>
+
+                ${originalUrl ? `
+                    <a class="job-original-link"
+                       href="${escapeHTML(originalUrl)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View original listing
+                        <i data-lucide="external-link"></i>
+                    </a>
+                ` : ""}
+
+                ${tracked ? `
+                    <span class="tracked-label">
+                        <i data-lucide="check-circle"></i>
+                        ${escapeHTML(tracked.applicationStatus)}
+                    </span>
+                ` : ""}
+
+                <div class="job-card-actions">
+                    <button class="view-job-button" data-view-job="${id}">
+                        View Details
+                    </button>
+
+                    <button class="track-job-button" data-track="${id}">
+                        ${tracked ? "Already Tracked" : "Track"}
+                    </button>
+                </div>
+            </article>
+        `;
+    }
+
+    function renderJobs(jobs) {
+        if (!jobs.length) {
+            showEmpty(
+                jobGrid,
+                "No opportunities found",
+                "Try another search keyword or category."
+            );
+            return;
+        }
+
+        jobGrid.innerHTML = jobs.map(createJobCard).join("");
+        refreshIcons();
+    }
+
+    function renderSavedJobs() {
+        if (!savedJobs.length) {
+            showEmpty(
+                savedGrid,
+                "No saved jobs yet",
+                "Save opportunities that interest you and find them here."
+            );
+            return;
+        }
+
+        savedGrid.innerHTML = savedJobs
+            .map(item => createJobCard(jobFromSaved(item)))
+            .join("");
+
+        refreshIcons();
+    }
+
+    function renderApplications() {
+        if (!applications.length) {
+            showEmpty(
+                applicationsList,
+                "No tracked applications",
+                "Track an opportunity to monitor your application progress."
+            );
+            return;
+        }
+
+        applicationsList.innerHTML = applications.map(application => {
+            const job = application.job || {};
+            const status = application.applicationStatus || "INTERESTED";
+
+            return `
+                <article class="application-card">
+                    <div class="application-info">
+                        <span class="job-card-category">
+                            ${escapeHTML(job.category || "General")}
+                        </span>
+
+                        <h3>${escapeHTML(job.title || "Untitled position")}</h3>
+                        <p>${escapeHTML(job.company || "Company not specified")}</p>
+                        <small>
+                            Tracked: ${escapeHTML(formatDate(application.appliedAt))}
+                        </small>
+                    </div>
+
+                    <div class="application-controls">
+                        <select data-status-id="${application.id}">
+                            <option value="INTERESTED" ${status === "INTERESTED" ? "selected" : ""}>Interested</option>
+                            <option value="APPLIED" ${status === "APPLIED" ? "selected" : ""}>Applied</option>
+                            <option value="INTERVIEW" ${status === "INTERVIEW" ? "selected" : ""}>Interview</option>
+                            <option value="ACCEPTED" ${status === "ACCEPTED" ? "selected" : ""}>Accepted</option>
+                            <option value="REJECTED" ${status === "REJECTED" ? "selected" : ""}>Rejected</option>
+                        </select>
+
+                        <button class="remove-application-button"
+                                data-remove-application="${application.id}">
+                            Remove
+                        </button>
+                    </div>
+                </article>
+            `;
+        }).join("");
+
+        refreshIcons();
+    }
+
+    function formatDate(value) {
+        if (!value) return "Date unavailable";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Date unavailable";
+        }
+
+        return date.toLocaleDateString("en-PH", {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+        });
+    }
+
+    function getVisibleJobs() {
+        const keyword = searchInput.value.trim().toLowerCase();
+
+        let filtered = [...allJobs];
+
+        if (selectedCategory !== "all") {
+            filtered = filtered.filter(job =>
+                String(job.category || "").toLowerCase() ===
+                selectedCategory.toLowerCase()
+            );
+        }
+
+        if (keyword) {
+            filtered = filtered.filter(job => {
+                const searchable = [
+                    job.title,
+                    job.company,
+                    job.category,
+                    job.location,
+                    job.description,
+                    job.jobType
+                ].join(" ").toLowerCase();
+
+                return searchable.includes(keyword);
+            });
+        }
+
+        const sort = sortSelect.value;
+
+        if (sort === "title") {
+            filtered.sort((a, b) =>
+                String(a.title || "").localeCompare(String(b.title || ""))
+            );
+        } else if (sort === "oldest") {
+            filtered.sort((a, b) =>
+                new Date(a.sourcePostedAt || 0) - new Date(b.sourcePostedAt || 0)
+            );
+        } else {
+            filtered.sort((a, b) =>
+                new Date(b.sourcePostedAt || 0) - new Date(a.sourcePostedAt || 0)
+            );
+        }
+
+        return filtered;
+    }
+
+    function refreshJobDisplay() {
+        const visibleJobs = getVisibleJobs();
+
+        renderJobs(visibleJobs);
+        updateStats();
+    }
+
+    function renderCategories() {
+        const categories = [
+            ...new Set(
+                allJobs
+                    .map(job => job.category)
+                    .filter(Boolean)
+            )
+        ].sort();
+
+        const categoryList = document.getElementById("categoryList");
+
+        categoryList.innerHTML = `
+            <button class="category-chip ${selectedCategory === "all" ? "active" : ""}"
+                    data-category="all">
+                All Jobs
+            </button>
+            ${categories.map(category => `
+                <button class="category-chip ${selectedCategory === category ? "active" : ""}"
+                        data-category="${escapeHTML(category)}">
+                    ${escapeHTML(category)}
+                </button>
+            `).join("")}
+        `;
+
+        refreshIcons();
+    }
+
+    async function loadJobs() {
+        try {
+            const result = await apiRequest(`${API.jobs}/after-college`);
+
+            allJobs = Array.isArray(result)
+                ? result
+                : result?.jobs || result?.content || [];
+
+            document.getElementById("resultsTitle").textContent =
+                "After College Careers";
+
+            document.getElementById("resultsSubtitle").textContent =
+                `${allJobs.length} available opportunities`;
+
+            renderCategories();
+            refreshJobDisplay();
+
+        } catch (error) {
+            console.error("Unable to load jobs:", error);
+
+            allJobs = [];
+            renderJobs([]);
+
+            notify("Unable to load available jobs.", "error");
+        }
+    }
+
+    async function loadSavedJobs() {
+        try {
+            const result = await apiRequest(API.saved);
+
+            savedJobs = Array.isArray(result)
+                ? result
+                : result?.savedJobs || [];
+
+            renderSavedJobs();
+            updateStats();
+
+        } catch (error) {
+            console.error("Unable to load saved jobs:", error);
+            notify("Unable to load saved jobs.", "error");
+        }
+    }
+
+    async function loadApplications() {
+        try {
+            const result = await apiRequest(API.applications);
+
+            applications = Array.isArray(result)
+                ? result
+                : result?.applications || [];
+
+            renderApplications();
+            updateStats();
+
+        } catch (error) {
+            console.error("Unable to load applications:", error);
+            notify("Unable to load application records.", "error");
+        }
+    }
+
+    async function toggleSave(jobId) {
+        try {
+            if (isSaved(jobId)) {
+                await apiRequest(`${API.saved}/${jobId}`, {
+                    method: "DELETE"
+                });
+
+                notify("Job removed from saved jobs.");
+            } else {
+                await apiRequest(`${API.saved}/${jobId}`, {
+                    method: "POST"
+                });
+
+                notify("Job saved successfully.");
+            }
+
+            await loadSavedJobs();
+            refreshJobDisplay();
+
+            if (selectedJob && getJobId(selectedJob) === Number(jobId)) {
+                updateModalSaveButton();
+            }
+
+        } catch (error) {
+            notify(error.message, "error");
+        }
+    }
+
+    async function trackApplication(jobId) {
+        if (getApplication(jobId)) {
+            notify("You are already tracking this opportunity.", "error");
+            return;
+        }
+
+        try {
+            await apiRequest(`${API.applications}/${jobId}`, {
+                method: "POST"
+            });
+
+            notify("Job application tracking added.");
+
+            await loadApplications();
+            refreshJobDisplay();
+
+            if (selectedJob && getJobId(selectedJob) === Number(jobId)) {
+                updateModalTrackButton();
+            }
+
+        } catch (error) {
+            notify(error.message, "error");
+        }
+    }
+
+    function updateModalSaveButton() {
+        if (!selectedJob) return;
+
+        const saved = isSaved(selectedJob.id);
+
+        document.getElementById("modalSave").innerHTML = `
+            <i data-lucide="${saved ? "bookmark-check" : "bookmark"}"></i>
+            ${saved ? "Remove Saved Job" : "Save Job"}
+        `;
+
+        refreshIcons();
+    }
+
+    function updateModalTrackButton() {
+        if (!selectedJob) return;
+
+        const tracked = Boolean(getApplication(selectedJob.id));
+
+        document.getElementById("modalTrack").textContent =
+            tracked ? "Already Tracked" : "Track Application";
+
+        document.getElementById("modalTrack").disabled = tracked;
+    }
+
+    function openJobDetails(job) {
+        selectedJob = job;
+
+        document.getElementById("modalCategory").textContent =
+            job.category || "GENERAL";
+
+        document.getElementById("modalTitle").textContent =
+            job.title || "Untitled position";
+
+        document.getElementById("modalCompany").textContent =
+            job.company || "Company not specified";
+
+        document.getElementById("modalLocation").textContent =
+            job.location || "Location not specified";
+
+        document.getElementById("modalType").textContent =
+            job.jobType || "Not specified";
+
+        document.getElementById("modalArrangement").textContent =
+            job.workArrangement || "Not specified";
+
+        document.getElementById("modalSalary").textContent =
+            job.salary || "Salary not specified";
+
+        document.getElementById("modalDescription").textContent =
+            job.description || "No job description provided.";
+
+        document.getElementById("modalQualifications").textContent =
+            job.qualifications || "No qualifications provided.";
+
+        const sourceUrl = safeExternalUrl(
+            job.sourcePostUrl || job.applicationUrl
+        );
+
+        document.getElementById("modalSourceDetails").innerHTML = `
+            <p><strong>Source:</strong> ${escapeHTML(getSourceLabel(job))}</p>
+            <p><strong>Date posted:</strong>
+                ${job.sourcePostedAt
+                    ? escapeHTML(formatDate(job.sourcePostedAt))
+                    : "Date unavailable"}
+            </p>
+            ${sourceUrl ? `
+                <a href="${escapeHTML(sourceUrl)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open original listing
+                    <i data-lucide="external-link"></i>
+                </a>
+            ` : ""}
+        `;
+
+        const externalLink = document.getElementById("externalApplyLink");
+        const applicationUrl = safeExternalUrl(
+            job.applicationUrl || job.sourcePostUrl
+        );
+
+        if (applicationUrl) {
+            externalLink.href = applicationUrl;
+            externalLink.classList.remove("hidden");
+        } else {
+            externalLink.classList.add("hidden");
+            externalLink.removeAttribute("href");
+        }
+
+        updateModalSaveButton();
+        updateModalTrackButton();
+
+        modal.classList.remove("hidden");
+        document.body.classList.add("modal-open");
+
+        refreshIcons();
+    }
+
+    function closeJobDetails() {
+        modal.classList.add("hidden");
+        document.body.classList.remove("modal-open");
+        selectedJob = null;
+    }
+
+    function switchView(view) {
+        currentView = view;
+
+        document.querySelectorAll(".job-tab").forEach(tab => {
+            tab.classList.toggle("active", tab.dataset.view === view);
+        });
+
+        document.getElementById("browseSection")
+            .classList.toggle("hidden", view !== "jobs");
+
+        jobGrid.classList.toggle("hidden", view !== "jobs");
+
+        document.getElementById("savedSection")
+            .classList.toggle("hidden", view !== "saved");
+
+        document.getElementById("applicationsSection")
+            .classList.toggle("hidden", view !== "applications");
+
+        document.querySelector(".job-search-section")
+            .classList.toggle("hidden", view !== "jobs");
+
+        if (view === "saved") {
+            loadSavedJobs();
+        }
+
+        if (view === "applications") {
+            loadApplications();
+        }
+    }
+
+    // SEARCH
+    document.getElementById("searchButton").addEventListener("click", () => {
+        selectedCategory = "all";
+        renderCategories();
+        refreshJobDisplay();
+    });
+
+    searchInput.addEventListener("input", refreshJobDisplay);
+
+    searchInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            selectedCategory = "all";
+            renderCategories();
+            refreshJobDisplay();
+        }
+    });
+
+    // SORT
+    sortSelect.addEventListener("change", refreshJobDisplay);
+
+    // CATEGORY FILTERS
+    document.getElementById("categoryList").addEventListener("click", event => {
+        const button = event.target.closest("[data-category]");
+
+        if (!button) return;
+
+        selectedCategory = button.dataset.category;
+
+        renderCategories();
+        refreshJobDisplay();
+    });
+
+    document.getElementById("clearFilters").addEventListener("click", () => {
+        selectedCategory = "all";
+        searchInput.value = "";
+        sortSelect.value = "newest";
+
+        renderCategories();
+        refreshJobDisplay();
+    });
+
+    // MAIN TABS
+    document.querySelectorAll(".job-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+            switchView(tab.dataset.view);
+        });
+    });
+
+    // JOB CARD ACTIONS
+    document.addEventListener("click", event => {
+        const saveButton = event.target.closest("[data-save]");
+
+        if (saveButton) {
+            toggleSave(saveButton.dataset.save);
+            return;
+        }
+
+        const viewButton = event.target.closest("[data-view-job]");
+
+        if (viewButton) {
+            const job = allJobs.find(item =>
+                getJobId(item) === Number(viewButton.dataset.viewJob)
+            ) || savedJobs.map(jobFromSaved).find(item =>
+                getJobId(item) === Number(viewButton.dataset.viewJob)
+            );
+
+            if (job) {
+                openJobDetails(job);
+            }
+
+            return;
+        }
+
+        const trackButton = event.target.closest("[data-track]");
+
+        if (trackButton) {
+            trackApplication(trackButton.dataset.track);
+            return;
+        }
+
+        const removeButton = event.target.closest("[data-remove-application]");
+
+        if (removeButton) {
+            removeApplication(removeButton.dataset.removeApplication);
+        }
+    });
+
+    // APPLICATION STATUS UPDATE
+    applicationsList.addEventListener("change", async event => {
+        const select = event.target.closest("[data-status-id]");
+
+        if (!select) return;
+
+        const applicationId = select.dataset.statusId;
+        const status = select.value;
+
+        try {
+            await apiRequest(
+                `${API.applications}/${applicationId}/status?status=${encodeURIComponent(status)}`,
+                { method: "PUT" }
+            );
+
+            notify("Application status updated.");
+
+            await loadApplications();
+            refreshJobDisplay();
+
+        } catch (error) {
+            notify(error.message, "error");
+            await loadApplications();
+        }
+    });
+
+    async function removeApplication(applicationId) {
+        if (!confirm("Remove this application tracking record?")) {
+            return;
+        }
+
+        try {
+            await apiRequest(`${API.applications}/${applicationId}`, {
+                method: "DELETE"
+            });
+
+            notify("Application tracking removed.");
+
+            await loadApplications();
+            refreshJobDisplay();
+
+        } catch (error) {
+            notify(error.message, "error");
+        }
+    }
+
+    // MODAL ACTIONS
+    document.getElementById("closeModal")
+        .addEventListener("click", closeJobDetails);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeJobDetails();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeJobDetails();
+        }
+    });
+
+    document.getElementById("modalSave").addEventListener("click", () => {
+        if (selectedJob) {
+            toggleSave(selectedJob.id);
+        }
+    });
+
+    document.getElementById("modalTrack").addEventListener("click", () => {
+        if (selectedJob) {
+            trackApplication(selectedJob.id);
+        }
+    });
+
+    // INITIAL LOAD
+    refreshIcons();
+
+    loadJobs();
+    loadSavedJobs();
+    loadApplications();
+
+});
+</script>
+
+</body>
+</html>

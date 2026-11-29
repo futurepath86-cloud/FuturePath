@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Accounts | FuturePath</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+
+    <style>
+        :root {
+            --purple: #7651a6;
+            --purple-dark: #59377f;
+            --purple-border: #d5c0e8;
+            --text-dark: #302044;
+            --text-muted: #766b85;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(
+                125deg,
+                #f9e5f2 0%,
+                #f1e2f8 45%,
+                #e5dcf6 100%
+            ) !important;
+            background-attachment: fixed;
+        }
+
+        .students-page {
+            padding: 30px 34px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            background: transparent;
+        }
+
+        /* PAGE HEADING */
+
+        .students-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .students-heading h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--purple-dark);
+        }
+
+        .students-heading p {
+            color: var(--text-muted);
+            margin-top: 7px;
+            font-size: 14px;
+        }
+
+        /* ADD STUDENT BUTTON */
+
+        .primary-button {
+            display: inline-block;
+            background: var(--purple);
+            color: white;
+            padding: 13px 21px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 5px 12px rgba(103, 69, 150, 0.18);
+            transition: 0.2s ease;
+        }
+
+        .primary-button:hover {
+            background: var(--purple-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(103, 69, 150, 0.25);
+        }
+
+        /* STATISTICS */
+
+        .student-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 27px;
+        }
+
+        .stat-card {
+            position: relative;
+            min-height: 125px;
+            border: none;
+            border-radius: 17px;
+            padding: 24px;
+            overflow: hidden;
+            color: white;
+            box-shadow: 0 7px 18px rgba(50, 30, 70, 0.12);
+            transition: 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(50, 30, 70, 0.18);
+        }
+
+        /* TOTAL STUDENTS */
+
+        .stat-card:nth-child(1) {
+            background: linear-gradient(
+                135deg,
+                #f58bc5 0%,
+                #c64bd2 55%,
+                #8426d9 100%
+            );
+        }
+
+        /* ACTIVE ACCOUNTS */
+
+        .stat-card:nth-child(2) {
+            background: linear-gradient(
+                135deg,
+                #d8bce9 0%,
+                #b895d6 55%,
+                #8964b5 100%
+            );
+        }
+
+        /* SUSPENDED ACCOUNTS */
+
+        .stat-card:nth-child(3) {
+            background: linear-gradient(
+                135deg,
+                #f5a6b0 0%,
+                #e77d91 55%,
+                #c75a76 100%
+            );
+        }
+
+        .stat-card span {
+            display: block;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stat-card h3 {
+            font-size: 34px;
+            font-weight: 800;
+            color: white;
+            margin: 12px 0 0;
+        }
+
+        /* REGISTERED STUDENTS PANEL */
+
+        .student-panel {
+            background: linear-gradient(
+                145deg,
+                #f8f1fc 0%,
+                #f3eaf9 100%
+            );
+            border: 1px solid #d8c3e9;
+            border-radius: 17px;
+            padding: 25px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px rgba(81, 52, 112, 0.07);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h3 {
+            color: var(--purple-dark);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        /* SEARCH */
+
+        .search-form {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            min-width: 250px;
+            padding: 12px 15px;
+            border: 1px solid #d5c1e7;
+            border-radius: 9px;
+            outline: none;
+            color: var(--text-dark);
+            background: #fffaff;
+            font-size: 13px;
+            transition: 0.2s ease;
+        }
+
+        .search-form input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(118, 81, 166, 0.12);
+        }
+
+        .search-form button {
+            background: var(--purple);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .search-form button:hover {
+            background: var(--purple-dark);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #e0d0ed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        th,
+        td {
+            padding: 16px 13px;
+            text-align: left;
+            border-bottom: 1px solid #e8dcf0;
+            font-size: 13px;
+        }
+
+        th {
+            color: #553b73;
+            background: #e8dcf3;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 0.2px;
+        }
+
+        td {
+            color: #493b59;
+            background: #faf6fd;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover td {
+            background: #f0e5f8;
+        }
+
+        /* ACCOUNT STATUS - FUTUREPATH THEME */
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .active {
+            background: #eadcf5;
+            color: #7547a7;
+        }
+
+        .suspended {
+            background: #f9dce8;
+            color: #b94d78;
+        }
+
+        /* ACTION LINK */
+
+        .action-link {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.2s ease;
+        }
+
+        .action-link:hover {
+            color: var(--purple-dark);
+            text-decoration: underline;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 15px;
+            color: #81748f;
+            font-size: 13px;
+            background: #faf6fd;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            .students-page {
+                padding: 20px 15px;
+            }
+
+            .student-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form,
+            .search-form input {
+                width: 100%;
+            }
+
+            .student-panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="students-page">
+
+    <!-- PAGE HEADING -->
+
+    <div class="students-heading">
+
+        <div>
+            <h2>Student Accounts</h2>
+            <p>Manage and monitor registered FuturePath students.</p>
+        </div>
+
+        <a th:href="@{/admin/students/new}" class="primary-button">
+            + Add Student
+        </a>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="student-stats">
+
+        <div class="stat-card">
+            <span>Total Students</span>
+            <h3 th:text="${#lists.size(students)}">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Active Accounts</span>
+            <h3 th:text="${#lists.size(students.?[accountStatus == 'ACTIVE'])}">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Suspended Accounts</span>
+            <h3 th:text="${#lists.size(students.?[accountStatus == 'SUSPENDED'])}">0</h3>
+        </div>
+
+    </div>
+
+    <!-- REGISTERED STUDENTS -->
+
+    <div class="student-panel">
+
+        <div class="panel-heading">
+
+            <h3>Registered Students</h3>
+
+            <form th:action="@{/admin/students}"
+                  method="get"
+                  class="search-form">
+
+                <input type="text"
+                       name="search"
+                       th:value="${search}"
+                       placeholder="Search name or email...">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </div>
+
+        <!-- STUDENT TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Email Address</th>
+                        <th>Course</th>
+                        <th>Account Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="student : ${students}">
+
+                        <td th:text="${student.id}"></td>
+
+                        <td th:text="${student.fullName}"></td>
+
+                        <td th:text="${student.email}"></td>
+
+                        <td th:text="${student.course != null and !student.course.isBlank() ? student.course : 'Undecided'}"></td>
+
+                        <td>
+                            <span class="status"
+                                  th:classappend="${student.accountStatus == 'ACTIVE'} ? ' active' : ' suspended'"
+                                  th:text="${student.accountStatus}">
+                                ACTIVE
+                            </span>
+                        </td>
+
+                        <td>
+                            <a class="action-link"
+                               th:href="@{/admin/students/{id}(id=${student.id})}">
+                                View Details
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(students)}">
+                        <td colspan="6" class="empty-state">
+                            No student records found.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

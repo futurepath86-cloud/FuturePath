@@ -1,0 +1,140 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #f8f3fc, #eee5f5);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #30264b;
+    padding: 24px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.login-card {
+    background: white;
+    padding: 42px;
+    border-radius: 20px;
+    border: 1px solid #e8dced;
+    box-shadow: 0 20px 55px rgba(60, 40, 90, 0.08);
+}
+
+.brand-logo {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: #8060cc;
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    border-radius: 13px;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #8060cc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #82788f;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e4d9eb;
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 21px;
+    font-family: inherit;
+}
+
+input:focus {
+    border-color: #8060cc;
+    box-shadow: 0 0 0 3px rgba(128, 96, 204, 0.1);
+}
+
+button {
+    border: none;
+    background: #655578;
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #8060cc;
+}
+
+.error-message {
+    background: #fff0f0;
+    color: #a53d3d;
+    border: 1px solid #f1cccc;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    color: #8060cc;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.security-note {
+    text-align: center;
+    color: #9990a3;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px;
+    }
+}

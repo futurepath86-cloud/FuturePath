@@ -1,0 +1,1418 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FuturePath</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-preferences.css}">
+    <script defer th:src="@{/js/admin-preferences.js}"></script>
+
+    <style>
+        :root {
+            --fp-purple: #76518f;
+            --fp-deep: #49305f;
+            --fp-light: #f4eef9;
+            --fp-border: #eadff0;
+            --fp-muted: #897d92;
+            --fp-bg: #faf8fc;
+            --fp-card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fp-bg);
+            color: #35283e;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 255px;
+            min-width: 255px;
+            height: 100vh;
+            padding: 30px 18px;
+            background: linear-gradient(180deg, #67447d, #402b53);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 5px 12px 32px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -.6px;
+            margin: 0 0 6px;
+        }
+
+        .sidebar-header span {
+            color: rgba(255,255,255,.7);
+            font-size: 12px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 30px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 47px;
+            width: 100%;
+            padding: 12px 15px;
+            color: rgba(255,255,255,.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: .2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,.12);
+            color: white;
+            transform: translateX(2px);
+        }
+
+        .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,.18);
+            font-weight: 650;
+            box-shadow: inset 3px 0 #e4c9f4;
+        }
+
+        .nav-icon {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        /* MAIN */
+
+        .main-content {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 76px;
+            padding: 0 42px;
+            background: white;
+            border-bottom: 1px solid var(--fp-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar h3 {
+            margin: 0;
+            color: var(--fp-deep);
+            font-size: 16px;
+            font-weight: 650;
+        }
+
+        .topbar-label {
+            color: var(--fp-muted);
+            font-size: 12px;
+        }
+
+        .profile-page {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 38px 42px 60px;
+        }
+
+        .breadcrumb {
+            color: var(--fp-muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb span {
+            color: var(--fp-purple);
+            font-weight: 650;
+        }
+
+        .profile-heading {
+            margin-bottom: 27px;
+        }
+
+        .profile-heading h1 {
+            color: var(--fp-deep);
+            font-size: 29px;
+            font-weight: 750;
+            letter-spacing: -.7px;
+            margin: 0 0 8px;
+        }
+
+        .profile-heading p {
+            color: var(--fp-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* PROFILE HERO */
+
+        .profile-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #67447d, #9471aa);
+            border-radius: 17px;
+            padding: 32px;
+            margin-bottom: 23px;
+            color: white;
+            box-shadow: 0 7px 22px rgba(81,48,100,.12);
+        }
+
+        .profile-hero::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.13);
+            right: -65px;
+            top: -120px;
+            box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                        0 0 0 58px rgba(255,255,255,.025);
+            pointer-events: none;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 112px;
+            height: 112px;
+            min-width: 112px;
+            border-radius: 50%;
+            background: #f1e7f7;
+            border: 4px solid rgba(255,255,255,.75);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #67447d;
+            font-size: 39px;
+            font-weight: 750;
+            box-shadow: 0 5px 18px rgba(30,15,40,.16);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            min-width: 0;
+        }
+
+        .profile-info h2 {
+            margin: 0 0 7px;
+            font-size: 23px;
+            color: white;
+            font-weight: 750;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-info p {
+            margin: 0 0 10px;
+            color: rgba(255,255,255,.78);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,.17);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 30px;
+            padding: 7px 12px;
+            color: white;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .admin-badge span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #a8edc2;
+        }
+
+        /* CARDS */
+
+        .profile-card {
+            background: var(--fp-card);
+            border: 1px solid var(--fp-border);
+            border-radius: 15px;
+            padding: 27px 30px;
+            margin-bottom: 21px;
+            box-shadow: 0 3px 14px rgba(69,42,85,.035);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 12px;
+            background: var(--fp-light);
+            color: var(--fp-purple);
+            display: grid;
+            place-items: center;
+        }
+
+        .card-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .card-heading h2 {
+            color: var(--fp-deep);
+            font-size: 17px;
+            font-weight: 700;
+            margin: 1px 0 6px;
+        }
+
+        .card-heading p {
+            color: var(--fp-muted);
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .card-divider {
+            border: 0;
+            border-top: 1px solid #f0eaf3;
+            margin: 0 0 23px;
+        }
+
+        /* FORM */
+
+        .profile-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 20px;
+        }
+
+        .profile-field {
+            margin-bottom: 19px;
+            min-width: 0;
+        }
+
+        .profile-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .profile-field label {
+            display: block;
+            color: #51435b;
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 9px;
+        }
+
+        .profile-field input,
+        .profile-field textarea {
+            display: block;
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1px solid #e4d9eb;
+            border-radius: 9px;
+            outline: none;
+            background: white;
+            color: #403349;
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .profile-field input:focus,
+        .profile-field textarea:focus {
+            border-color: #9b70b2;
+            box-shadow: 0 0 0 3px rgba(155,112,178,.12);
+        }
+
+        .profile-field input[readonly] {
+            background: #f8f5fa;
+            color: #897d92;
+            cursor: not-allowed;
+        }
+
+        .profile-field textarea {
+            min-height: 125px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .profile-field input::placeholder,
+        .profile-field textarea::placeholder {
+            color: #b2a7b9;
+        }
+
+        .field-note {
+            color: #a095aa;
+            font-size: 11px;
+            margin: 8px 0 0;
+            line-height: 1.5;
+        }
+
+        .profile-save-button,
+        .profile-delete-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            min-height: 43px;
+            padding: 11px 19px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 650;
+            transition: .2s ease;
+        }
+
+        .profile-save-button {
+            background: var(--accent-purple, #8b5ba4);
+        }
+
+        .profile-delete-button {
+            background: #c94c4c;
+        }
+
+        .profile-save-button:hover,
+        .profile-delete-button:hover {
+            filter: brightness(.94);
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .profile-message {
+            min-height: 18px;
+            margin: 12px 0 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .profile-message.error {
+            color: #d14343;
+        }
+
+        .profile-message.success {
+            color: #218653;
+        }
+
+        /* PROFILE PICTURE UPLOAD */
+
+        .picture-layout {
+            display: grid;
+            grid-template-columns: 145px minmax(0, 1fr);
+            gap: 25px;
+            align-items: center;
+        }
+
+        .picture-preview {
+            width: 140px;
+            height: 140px;
+            border-radius: 15px;
+            background: #f4eef9;
+            border: 1px solid #e8dcef;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #76518f;
+            font-size: 42px;
+            font-weight: 750;
+        }
+
+        .picture-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-area {
+            border: 1.5px dashed #d9c7e5;
+            border-radius: 12px;
+            padding: 23px;
+            background: #fcfaff;
+            transition: .2s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #a27ab5;
+            background: #f8f3fb;
+        }
+
+        .upload-area strong {
+            display: block;
+            color: #51435b;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .upload-area p {
+            color: var(--fp-muted);
+            font-size: 12px;
+            margin: 0 0 15px;
+            line-height: 1.6;
+        }
+
+        .file-input {
+            width: 100%;
+            max-width: 400px;
+            color: #74647e;
+            font-size: 12px;
+        }
+
+        .picture-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .profile-footer {
+            padding-top: 10px;
+            text-align: center;
+            color: #a196aa;
+            font-size: 11px;
+        }
+
+        /* DARK THEME */
+
+        html[data-theme="dark"] body {
+            background: #17131d;
+            color: #eee6f3;
+        }
+
+        html[data-theme="dark"] .topbar,
+        html[data-theme="dark"] .profile-card {
+            background: #241d2c;
+            border-color: #40344a;
+        }
+
+        html[data-theme="dark"] .topbar h3,
+        html[data-theme="dark"] .profile-heading h1,
+        html[data-theme="dark"] .card-heading h2 {
+            color: #eadcf5;
+        }
+
+        html[data-theme="dark"] .profile-heading p,
+        html[data-theme="dark"] .card-heading p,
+        html[data-theme="dark"] .breadcrumb {
+            color: #b7a8c2;
+        }
+
+        html[data-theme="dark"] .profile-field label {
+            color: #e3d7ec;
+        }
+
+        html[data-theme="dark"] .profile-field input,
+        html[data-theme="dark"] .profile-field textarea {
+            background: #302638;
+            border-color: #51415c;
+            color: #f2eaf7;
+        }
+
+        html[data-theme="dark"] .profile-field input[readonly] {
+            background: #29212f;
+            color: #b7a8c2;
+        }
+
+        html[data-theme="dark"] .card-icon {
+            background: #3a2b46;
+            color: #d8b8eb;
+        }
+
+        html[data-theme="dark"] .card-divider {
+            border-color: #40344a;
+        }
+
+        html[data-theme="dark"] .upload-area {
+            background: #302638;
+            border-color: #51415c;
+        }
+
+        html[data-theme="dark"] .upload-area strong {
+            color: #e3d7ec;
+        }
+
+        html[data-theme="dark"] .picture-preview {
+            background: #302638;
+            border-color: #51415c;
+        }
+
+        html[data-theme="dark"] .profile-footer {
+            color: #96869f;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .main-content {
+                margin-left: 220px;
+                width: calc(100% - 220px);
+            }
+
+            .profile-page {
+                padding: 30px 25px 45px;
+            }
+
+            .topbar {
+                padding: 0 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 72px;
+                min-width: 72px;
+                padding: 22px 9px;
+            }
+
+            .sidebar-header {
+                padding: 5px 0 25px;
+                text-align: center;
+            }
+
+            .sidebar-header h2 {
+                font-size: 12px;
+                letter-spacing: 0;
+            }
+
+            .sidebar-header span,
+            .nav-link span {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 12px 8px;
+            }
+
+            .main-content {
+                margin-left: 72px;
+                width: calc(100% - 72px);
+            }
+
+            .profile-page {
+                padding: 25px 16px 35px;
+            }
+
+            .topbar {
+                height: 65px;
+                padding: 0 17px;
+            }
+
+            .profile-heading h1 {
+                font-size: 24px;
+            }
+
+            .profile-card {
+                padding: 21px 18px;
+            }
+
+            .profile-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-field.full-width {
+                grid-column: auto;
+            }
+
+            .picture-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-hero {
+                padding: 25px 20px;
+            }
+
+            .profile-avatar {
+                width: 90px;
+                height: 90px;
+                min-width: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>FuturePath</h2>
+            <span>Administrator Workspace</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/admin/dashboard}" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a th:href="@{/admin/profile}" class="nav-link active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+                <span>My Profile</span>
+            </a>
+
+            <a th:href="@{/admin/settings}" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.7-.9l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 .9-1.7l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.7.9l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2v3.4z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a th:href="@{/admin/logout}" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                </svg>
+                <span>Log Out</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>My Profile</h3>
+            <span class="topbar-label">Administrator Workspace</span>
+        </header>
+
+        <div class="profile-page">
+
+            <div class="breadcrumb">
+                Administrator / <span>My Profile</span>
+            </div>
+
+            <div class="profile-heading">
+                <h1>My Profile</h1>
+                <p>Manage your administrator identity and personal information.</p>
+            </div>
+
+            <!-- PROFILE HERO -->
+            <section class="profile-hero">
+
+                <div class="profile-header">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <span id="profileInitial">A</span>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <h2 id="displayName"
+                            th:text="${adminName}">
+                            Administrator
+                        </h2>
+
+                        <p id="displayEmail"
+                           th:text="${adminEmail}">
+                            admin@example.com
+                        </p>
+
+                        <span class="admin-badge">
+                            <span></span>
+                            Verified Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="profile-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21a8 8 0 0 1 16 0"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+                        <p>Update your administrator details and introduction.</p>
+                    </div>
+
+                </div>
+
+                <hr class="card-divider">
+
+                <div class="profile-form-grid">
+
+                    <div class="profile-field">
+                        <label for="adminName">Display Name</label>
+                        <input
+                            type="text"
+                            id="adminName"
+                            placeholder="Enter your display name"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="profile-field">
+                        <label for="adminEmailInput">Email Address</label>
+                        <input
+                            type="email"
+                            id="adminEmailInput"
+                            readonly>
+                        <p class="field-note">
+                            Managed through administrator account configuration.
+                        </p>
+                    </div>
+
+                    <div class="profile-field full-width">
+                        <label for="adminPhone">Contact Number</label>
+                        <input
+                            type="tel"
+                            id="adminPhone"
+                            placeholder="Enter your contact number"
+                            maxlength="30">
+                    </div>
+
+                    <div class="profile-field full-width">
+                        <label for="adminBio">About Me</label>
+                        <textarea
+                            id="adminBio"
+                            placeholder="Introduce yourself and share a little about your role..."
+                            maxlength="500"></textarea>
+                        <p class="field-note">
+                            Maximum 500 characters.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="profile-save-button"
+                    id="saveProfile">
+                    Save Changes
+                </button>
+
+                <p class="profile-message"
+                   id="profileMessage"
+                   aria-live="polite"></p>
+
+            </section>
+
+            <!-- PROFILE PICTURE -->
+            <section class="profile-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                            <circle cx="9" cy="10" r="2"/>
+                            <path d="m21 15-5-5L5 20"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2>Profile Picture</h2>
+                        <p>Personalize your administrator account with a profile image.</p>
+                    </div>
+
+                </div>
+
+                <hr class="card-divider">
+
+                <div class="picture-layout">
+
+                    <div class="picture-preview" id="picturePreview">
+                        <span id="pictureInitial">A</span>
+                    </div>
+
+                    <div>
+
+                        <div class="upload-area">
+
+                            <strong>Choose a new profile picture</strong>
+
+                            <p>
+                                Select a clear JPG or PNG image.
+                                Your image will be saved to your administrator profile.
+                            </p>
+
+                            <input
+                                type="file"
+                                id="profilePicture"
+                                class="file-input"
+                                accept="image/png,image/jpeg">
+
+                        </div>
+
+                        <p class="field-note">
+                            Supported formats: JPG and PNG. Maximum file size: 5 MB.
+                        </p>
+
+                        <div class="picture-actions">
+
+                            <button
+                                type="button"
+                                class="profile-save-button"
+                                id="uploadPicture">
+                                Upload Picture
+                            </button>
+
+                            <button
+                                type="button"
+                                class="profile-delete-button"
+                                id="deletePicture">
+                                Remove Picture
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="profile-message"
+                   id="pictureMessage"
+                   aria-live="polite"></p>
+
+            </section>
+
+            <footer class="profile-footer">
+                FuturePath Administrator Workspace
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const avatar = document.getElementById("profileAvatar");
+    const preview = document.getElementById("picturePreview");
+
+    let savedImageUrl = null;
+    let previewImageUrl = null;
+    let currentImageUrl = null;
+
+    function showMessage(elementId, message, success) {
+        const element = document.getElementById(elementId);
+
+        element.textContent = message;
+        element.className =
+            "profile-message " + (success ? "success" : "error");
+    }
+
+    function getInitial(name) {
+        return (name || "A").trim().charAt(0).toUpperCase() || "A";
+    }
+
+    function updateProfileHeader(name, email) {
+        document.getElementById("displayName").textContent =
+            name || "Administrator";
+
+        document.getElementById("displayEmail").textContent =
+            email || "";
+
+        const letter = getInitial(name);
+
+        document.getElementById("profileInitial").textContent = letter;
+        document.getElementById("pictureInitial").textContent = letter;
+    }
+
+    function displayImage(container, url, alt) {
+        container.innerHTML = "";
+
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = alt;
+
+        container.appendChild(image);
+    }
+
+    function showInitials() {
+        const letter = getInitial(
+            document.getElementById("adminName").value
+        );
+
+        avatar.innerHTML = "";
+        preview.innerHTML = "";
+
+        const avatarLetter = document.createElement("span");
+        avatarLetter.id = "profileInitial";
+        avatarLetter.textContent = letter;
+
+        const previewLetter = document.createElement("span");
+        previewLetter.id = "pictureInitial";
+        previewLetter.textContent = letter;
+
+        avatar.appendChild(avatarLetter);
+        preview.appendChild(previewLetter);
+    }
+
+    function setCurrentImage(url) {
+        currentImageUrl = url;
+        displayImage(avatar, url, "Administrator profile picture");
+        displayImage(preview, url, "Profile picture preview");
+    }
+
+    async function loadProfile() {
+        try {
+            const response = await fetch("/api/admin/profile", {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to load administrator profile.");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("adminName").value =
+                data.name || "";
+
+            document.getElementById("adminEmailInput").value =
+                data.email || "";
+
+            document.getElementById("adminPhone").value =
+                data.phone || "";
+
+            document.getElementById("adminBio").value =
+                data.bio || "";
+
+            updateProfileHeader(data.name, data.email);
+            showInitials();
+
+        } catch (error) {
+            showMessage("profileMessage", error.message, false);
+        }
+    }
+
+    async function loadProfilePicture() {
+        try {
+            const response = await fetch(
+                "/api/admin/profile/picture",
+                { cache: "no-store" }
+            );
+
+            if (response.status === 404) {
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to load profile picture.");
+            }
+
+            const imageBlob = await response.blob();
+            const imageUrl = URL.createObjectURL(imageBlob);
+
+            if (savedImageUrl) {
+                URL.revokeObjectURL(savedImageUrl);
+            }
+
+            savedImageUrl = imageUrl;
+            setCurrentImage(imageUrl);
+
+        } catch (error) {
+            console.error("Profile picture:", error);
+        }
+    }
+
+    // LIVE IMAGE PREVIEW
+    document.getElementById("profilePicture")
+        .addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                if (previewImageUrl) {
+                    URL.revokeObjectURL(previewImageUrl);
+                    previewImageUrl = null;
+                }
+
+                if (currentImageUrl) {
+                    displayImage(preview, currentImageUrl, "Profile picture preview");
+                } else {
+                    preview.innerHTML = "";
+                    const letter = document.createElement("span");
+                    letter.id = "pictureInitial";
+                    letter.textContent = getInitial(
+                        document.getElementById("adminName").value
+                    );
+                    preview.appendChild(letter);
+                }
+
+                return;
+            }
+
+            if (!["image/jpeg", "image/png"].includes(file.type)) {
+                showMessage(
+                    "pictureMessage",
+                    "Only JPG and PNG images are supported.",
+                    false
+                );
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showMessage(
+                    "pictureMessage",
+                    "Image must be 5 MB or smaller.",
+                    false
+                );
+                this.value = "";
+                return;
+            }
+
+            if (previewImageUrl) {
+                URL.revokeObjectURL(previewImageUrl);
+            }
+
+            previewImageUrl = URL.createObjectURL(file);
+
+            displayImage(
+                preview,
+                previewImageUrl,
+                "Selected profile picture preview"
+            );
+
+            showMessage(
+                "pictureMessage",
+                "Image selected. Click Upload Picture to save it.",
+                true
+            );
+        });
+
+    // SAVE PROFILE INFORMATION
+    document.getElementById("saveProfile")
+        .addEventListener("click", async function () {
+
+            const button = this;
+
+            const name =
+                document.getElementById("adminName").value.trim();
+
+            const phone =
+                document.getElementById("adminPhone").value.trim();
+
+            const bio =
+                document.getElementById("adminBio").value.trim();
+
+            if (!name) {
+                showMessage(
+                    "profileMessage",
+                    "Display name is required.",
+                    false
+                );
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch("/api/admin/profile", {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        phone,
+                        bio
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to save profile."
+                    );
+                }
+
+                updateProfileHeader(
+                    data.name,
+                    document.getElementById("adminEmailInput").value
+                );
+
+                showMessage(
+                    "profileMessage",
+                    data.message || "Profile updated successfully.",
+                    true
+                );
+
+            } catch (error) {
+                showMessage(
+                    "profileMessage",
+                    error.message,
+                    false
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+    // UPLOAD PROFILE PICTURE
+    document.getElementById("uploadPicture")
+        .addEventListener("click", async function () {
+
+            const button = this;
+            const fileInput = document.getElementById("profilePicture");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showMessage(
+                    "pictureMessage",
+                    "Please select an image first.",
+                    false
+                );
+                return;
+            }
+
+            if (!["image/jpeg", "image/png"].includes(file.type)) {
+                showMessage(
+                    "pictureMessage",
+                    "Only JPG and PNG images are supported.",
+                    false
+                );
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showMessage(
+                    "pictureMessage",
+                    "Image must be 5 MB or smaller.",
+                    false
+                );
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch(
+                    "/api/admin/profile/picture",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Picture upload failed."
+                    );
+                }
+
+                await loadProfilePicture();
+
+                fileInput.value = "";
+
+                if (previewImageUrl) {
+                    URL.revokeObjectURL(previewImageUrl);
+                    previewImageUrl = null;
+                }
+
+                showMessage(
+                    "pictureMessage",
+                    data.message || "Profile picture uploaded successfully.",
+                    true
+                );
+
+            } catch (error) {
+                showMessage(
+                    "pictureMessage",
+                    error.message,
+                    false
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+    // REMOVE PROFILE PICTURE
+    document.getElementById("deletePicture")
+        .addEventListener("click", async function () {
+
+            const button = this;
+
+            if (!confirm(
+                "Are you sure you want to remove your profile picture?"
+            )) {
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch(
+                    "/api/admin/profile/picture",
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to remove picture."
+                    );
+                }
+
+                if (savedImageUrl) {
+                    URL.revokeObjectURL(savedImageUrl);
+                    savedImageUrl = null;
+                }
+
+                if (previewImageUrl) {
+                    URL.revokeObjectURL(previewImageUrl);
+                    previewImageUrl = null;
+                }
+
+                currentImageUrl = null;
+
+                document.getElementById("profilePicture").value = "";
+
+                showInitials();
+
+                showMessage(
+                    "pictureMessage",
+                    data.message || "Profile picture removed successfully.",
+                    true
+                );
+
+            } catch (error) {
+                showMessage(
+                    "pictureMessage",
+                    error.message,
+                    false
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+    // INITIALIZE
+    async function initializeProfile() {
+        await loadProfile();
+        await loadProfilePicture();
+    }
+
+    initializeProfile();
+</script>
+
+</body>
+</html>

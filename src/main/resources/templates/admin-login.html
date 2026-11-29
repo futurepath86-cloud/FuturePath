@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePath | Admin Login</title>
+    <link rel="stylesheet" th:href="@{/css/admin-login.css}">
+</head>
+<body>
+
+<main class="login-wrapper">
+
+    <section class="login-card">
+
+        <div class="brand-logo">F</div>
+
+        <p class="eyebrow">FUTUREPATH ADMINISTRATION</p>
+        <h1>Welcome back.</h1>
+        <p class="subtitle">
+            Sign in to access your administrative workspace.
+        </p>
+
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form action="/admin/login" method="post">
+
+            <label for="email">Administrator Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter administrator email"
+                autocomplete="username"
+                required>
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <button type="submit">Sign In to Admin Dashboard</button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to FuturePath</a>
+
+        <p class="security-note">
+            Authorized administrators only.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

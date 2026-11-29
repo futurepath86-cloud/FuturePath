@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuturePath | MindLift</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/student-preferences.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer th:src="@{/js/student-preferences.js}"></script>
+
+    <style>
+        /* HERO */
+
+        .mindlift-hero {
+            background: linear-gradient(120deg, #f5dff0, #eadcf5, #dcd2f1);
+            border: 1px solid #dfcbed;
+            border-radius: 22px;
+            padding: 38px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 24px rgba(79,48,105,.07);
+        }
+
+        .mindlift-hero .eyebrow {
+            color: #8958bd;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .mindlift-hero h2 {
+            color: #402958;
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .mindlift-hero p {
+            color: #716181;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .mindlift-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.7);
+            border: 1px solid rgba(255,255,255,.8);
+            color: #593b76;
+            padding: 9px 15px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* SECTION HEADINGS */
+
+        .mindlift-heading {
+            margin-bottom: 20px;
+        }
+
+        .mindlift-heading h2 {
+            color: #432d5c;
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .mindlift-heading p {
+            color: #82758f;
+            font-size: 12px;
+        }
+
+        /* CATEGORY GRID */
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .category-card {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(145deg, #fff, #faf5fd);
+            border: 1px solid #dfcbed;
+            border-radius: 17px;
+            padding: 22px;
+            transition: all .25s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #b995d9;
+            box-shadow: 0 12px 25px rgba(60,40,90,.09);
+        }
+
+        .category-card.selected {
+            background: linear-gradient(135deg, #eadcf5, #f5dff0);
+            border: 2px solid #9870bd;
+        }
+
+        .category-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #ead7f5, #cbb0e8);
+            color: #7651a6;
+            margin-bottom: 15px;
+        }
+
+        .category-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .category-card h3 {
+            color: #432d5c;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .category-card p {
+            color: #82758f;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* ALL CATEGORY BUTTON */
+
+        .all-category-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 17px;
+            border-radius: 10px;
+            background: #eee4f7;
+            color: #593b76;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: .2s;
+        }
+
+        .all-category-link:hover,
+        .all-category-link.selected {
+            background: #7651a6;
+            color: white;
+        }
+
+        /* MESSAGE CARDS */
+
+        .mindlift-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .message-card {
+            background: linear-gradient(145deg, #fff, #faf5fd);
+            border: 1px solid #dfcbed;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 16px rgba(70,45,95,.05);
+            transition: all .25s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-4px);
+            border-color: #c5a5df;
+            box-shadow: 0 12px 25px rgba(60,40,90,.09);
+        }
+
+        .message-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #ead7f5, #cbb0e8);
+            color: #7651a6;
+            margin-bottom: 18px;
+        }
+
+        .message-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .message-card h3 {
+            color: #432d5c;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .message-description {
+            color: #82758f;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 13px;
+        }
+
+        .message-content {
+            color: #59496b;
+            font-size: 13px;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .message-category {
+            display: inline-block;
+            background: #f1eafa;
+            color: #7651a6;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-mindlift {
+            background: linear-gradient(145deg, #fff, #faf5fd);
+            border: 1px solid #dfcbed;
+            border-radius: 18px;
+            padding: 55px 25px;
+            text-align: center;
+        }
+
+        .empty-mindlift i {
+            color: #9870bd;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-mindlift h3 {
+            color: #593b76;
+            margin-bottom: 10px;
+        }
+
+        .empty-mindlift p {
+            color: #82758f;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+            .category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .mindlift-grid,
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mindlift-hero {
+                padding: 25px;
+            }
+
+            .mindlift-hero h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* STUDENT DARK MODE */
+
+        :root[data-theme="dark"] .mindlift-hero {
+            background: linear-gradient(120deg, #35283f, #30263f, #29243d);
+            border-color: var(--border-color);
+        }
+
+        :root[data-theme="dark"] .mindlift-hero h2,
+        :root[data-theme="dark"] .mindlift-heading h2,
+        :root[data-theme="dark"] .category-card h3,
+        :root[data-theme="dark"] .message-card h3,
+        :root[data-theme="dark"] .empty-mindlift h3 {
+            color: var(--text-primary);
+        }
+
+        :root[data-theme="dark"] .mindlift-hero p,
+        :root[data-theme="dark"] .mindlift-heading p,
+        :root[data-theme="dark"] .category-card p,
+        :root[data-theme="dark"] .message-description,
+        :root[data-theme="dark"] .message-content,
+        :root[data-theme="dark"] .empty-mindlift p {
+            color: var(--text-secondary);
+        }
+
+        :root[data-theme="dark"] .category-card,
+        :root[data-theme="dark"] .message-card,
+        :root[data-theme="dark"] .empty-mindlift {
+            background: var(--card-background);
+            border-color: var(--border-color);
+        }
+
+        :root[data-theme="dark"] .category-card.selected {
+            background: #382b45;
+            border-color: var(--student-accent);
+        }
+
+        :root[data-theme="dark"] .message-category {
+            background: #3a2b48;
+            color: #dfc4f2;
+        }
+
+        :root[data-theme="dark"] .mindlift-counter {
+            background: #382d43;
+            border-color: #51415f;
+            color: var(--text-primary);
+        }
+
+        :root[data-theme="dark"] .category-icon,
+        :root[data-theme="dark"] .message-icon {
+            background: #40304f;
+            color: var(--student-accent);
+        }
+
+        :root[data-theme="dark"] .all-category-link {
+            background: #3a2b48;
+            color: var(--text-primary);
+        }
+
+        :root[data-theme="dark"] .all-category-link:hover,
+        :root[data-theme="dark"] .all-category-link.selected {
+            background: var(--student-accent);
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+
+            <div>
+                <h2>FuturePath</h2>
+                <p>Student Career Companion</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">STUDENT VIEW</div>
+
+        <nav class="navigation">
+
+            <a th:href="@{/student/dashboard}" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a th:href="@{/student/mindlift}" class="nav-item active">
+                <i data-lucide="sparkles"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a th:href="@{/student/course-finder}" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a th:href="@{/student/college-finder}" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>College Finder</span>
+            </a>
+
+            <a th:href="@{/student/jobfinder}" class="nav-item">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a th:href="@{/student/profile}" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a th:href="@{/student/settings}" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a th:href="@{/student/logout}" class="nav-item logout">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+
+                <h1>MindLift</h1>
+
+                <p class="muted" style="margin-top:5px;">
+                    A little encouragement for your journey.
+                </p>
+            </div>
+
+            <a class="profile-button"
+               th:href="@{/student/profile}"
+               th:text="${studentInitial}"
+               th:title="${studentName}"
+               th:aria-label="${'Profile of ' + studentName}"
+               style="text-decoration:none;">
+                S
+            </a>
+
+        </header>
+
+        <section class="content">
+
+            <!-- HERO -->
+            <section class="mindlift-hero">
+
+                <p class="eyebrow">A MOMENT FOR YOURSELF</p>
+
+                <h2>You are allowed to grow at your own pace.</h2>
+
+                <p>
+                    School, decisions, and the future can sometimes feel overwhelming.
+                    Take a moment to pause and remember that you don't have to
+                    accomplish everything in one day.
+                </p>
+
+                <div class="mindlift-counter">
+
+                    <i data-lucide="heart" style="width:16px;"></i>
+
+                    <span th:text="${totalMessages + ' published messages'}">
+                        0 published messages
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- CATEGORY SECTION -->
+            <section>
+
+                <div class="mindlift-heading">
+
+                    <h2>Find what you need today</h2>
+
+                    <p>
+                        Choose a category that reflects how you feel or what you need.
+                    </p>
+
+                </div>
+
+                <div class="category-grid">
+
+                    <a th:each="category : ${mindliftCategories}"
+                       th:href="@{/student/mindlift(category=${category})}"
+                       class="category-card"
+                       th:classappend="${selectedCategory == category ? ' selected' : ''}">
+
+                        <div class="category-icon">
+
+                            <i th:attr="data-lucide=${
+                                category == 'Feeling Drained' ? 'battery-low' :
+                                category == 'Feeling Overwhelmed' ? 'cloud' :
+                                category == 'Losing Motivation' ? 'zap' :
+                                category == 'Academic Pressure' ? 'book-open' :
+                                category == 'Uncertain About the Future' ? 'compass' :
+                                category == 'Bible Verses' ? 'book' : 'heart'
+                            }"></i>
+
+                        </div>
+
+                        <h3 th:text="${category}">
+                            Category Name
+                        </h3>
+
+                        <p th:text="${
+                            category == 'Feeling Drained' ? 'Gentle reminders for when you need rest and reassurance.' :
+                            category == 'Feeling Overwhelmed' ? 'Encouragement when everything feels like too much.' :
+                            category == 'Losing Motivation' ? 'A little reminder to keep moving at your own pace.' :
+                            category == 'Academic Pressure' ? 'Support through deadlines, exams, and school challenges.' :
+                            category == 'Uncertain About the Future' ? 'Encouragement while figuring out your next steps.' :
+                            category == 'Bible Verses' ? 'Faith-based words of comfort and encouragement.' :
+                            'Positive reminders and affirmations for your journey.'
+                        }">
+                        </p>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- MESSAGE SECTION -->
+            <section>
+
+                <div class="mindlift-heading">
+
+                    <h2 th:text="${selectedCategory != null ? selectedCategory : 'Words for your journey'}">
+                        Words for your journey
+                    </h2>
+
+                    <p>
+                        Encouragement and reminders shared through FuturePath.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/student/mindlift}"
+                   class="all-category-link"
+                   th:classappend="${selectedCategory == null ? ' selected' : ''}">
+
+                    <i data-lucide="layers" style="width:15px;"></i>
+
+                    View All Messages
+
+                </a>
+
+                <div class="mindlift-grid">
+
+                    <article class="message-card"
+                             th:each="message : ${messages}">
+
+                        <div class="message-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+
+                        <span class="message-category"
+                              th:if="${message.subcategory != null}"
+                              th:text="${message.subcategory}">
+                            Category
+                        </span>
+
+                        <h3 th:text="${message.title}">
+                            A Gentle Reminder
+                        </h3>
+
+                        <p class="message-description"
+                           th:if="${message.description != null
+                                   and !#strings.isEmpty(message.description)}"
+                           th:text="${message.description}">
+                        </p>
+
+                        <p class="message-content"
+                           th:if="${message.content != null
+                                   and !#strings.isEmpty(message.content)}"
+                           th:text="${message.content}">
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+                <div class="empty-mindlift"
+                     th:if="${#lists.isEmpty(messages)}">
+
+                    <i data-lucide="heart"></i>
+
+                    <h3>Something encouraging is on its way.</h3>
+
+                    <p>
+                        There are no published messages in this category yet.
+                        Please check back later.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 FuturePath. All Rights Reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    });
+</script>
+
+</body>
+</html>

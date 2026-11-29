@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${pageTitle} + ' | FuturePath'">Add Student | FuturePath</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f9e5f2, #f1e2f8, #e5dcf6);
+            color: #49305f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 760px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7951a4;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #a33bc0;
+            transform: translateX(-3px);
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #ead8f2;
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 12px 35px rgba(91, 53, 121, 0.10);
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            color: #49305f;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .form-header p {
+            color: #8c7b9d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #59436f;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .optional {
+            color: #a18bab;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            border: 1px solid #d8bce9;
+            border-radius: 11px;
+            background: #fdfbff;
+            color: #49305f;
+            font-size: 13px;
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #b2a3bf;
+        }
+
+        .form-group input:focus {
+            border-color: #a45bc4;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(164, 91, 196, 0.10);
+        }
+
+        .error-message {
+            display: block;
+            color: #c44e78;
+            font-size: 12px;
+            margin-top: 7px;
+            font-weight: 500;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            min-height: 46px;
+            padding: 0 23px;
+            border: none;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .btn-save {
+            color: white;
+            background: linear-gradient(135deg, #a45bc4, #7547a7);
+            box-shadow: 0 5px 13px rgba(117, 71, 167, 0.20);
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg, #9147b5, #633794);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 17px rgba(117, 71, 167, 0.25);
+        }
+
+        .btn-cancel {
+            color: #71518b;
+            background: #f1e8f6;
+        }
+
+        .btn-cancel:hover {
+            background: #e8d9f1;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .form-header h1 {
+                font-size: 23px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back-link" th:href="@{/admin/students}">
+        ← Back to Student Accounts
+    </a>
+
+    <div class="form-card">
+
+        <div class="form-header">
+            <h1 th:text="${pageTitle}">Add Student</h1>
+            <p>Enter the student's information below.</p>
+        </div>
+
+        <form th:action="@{/admin/students/save}"
+              th:object="${student}"
+              method="post">
+
+            <!-- FULL NAME -->
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       th:field="*{fullName}"
+                       placeholder="Enter full name"
+                       required>
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('fullName')}"
+                      th:errors="*{fullName}">
+                </span>
+            </div>
+
+            <!-- EMAIL ADDRESS -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       placeholder="student@example.com"
+                       required>
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('email')}"
+                      th:errors="*{email}">
+                </span>
+            </div>
+
+            <!-- COURSE -->
+            <div class="form-group">
+                <label for="course">
+                    Course (Undecided if not chosen yet)
+                </label>
+
+                <input type="text"
+                       id="course"
+                       th:field="*{course}"
+                       placeholder="Enter course or Undecided">
+            </div>
+
+            <!-- SCHOOL -->
+            <div class="form-group">
+                <label for="school">
+                    School <span class="optional">(Optional)</span>
+                </label>
+
+                <input type="text"
+                       id="school"
+                       th:field="*{school}"
+                       placeholder="Enter school if applicable">
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-save">
+                    Save Student
+                </button>
+
+                <a th:href="@{/admin/students}" class="btn btn-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

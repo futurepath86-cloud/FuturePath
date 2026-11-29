@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuturePath | Administration</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-preferences.css}">
+
+    <script defer th:src="@{/js/admin-preferences.js}"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .admin-avatar {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 50%;
+            background: var(--light-purple, #D8BCE9);
+            color: var(--deep-plum, #49305F);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .admin-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-profile a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .admin-profile strong {
+            display: block;
+        }
+
+        .admin-profile p {
+            margin: 4px 0 0;
+        }
+
+        html[data-theme="dark"] .admin-welcome,
+        html[data-theme="dark"] .admin-stat-card,
+        html[data-theme="dark"] .management-card {
+            background: var(--card-background);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        html[data-theme="dark"] .admin-stat-card p,
+        html[data-theme="dark"] .admin-stat-card span,
+        html[data-theme="dark"] .management-card p,
+        html[data-theme="dark"] .muted {
+            color: var(--text-secondary);
+        }
+
+        html[data-theme="dark"] .admin-welcome h2,
+        html[data-theme="dark"] .admin-stat-card h3,
+        html[data-theme="dark"] .management-card h3,
+        html[data-theme="dark"] .section-heading h2,
+        html[data-theme="dark"] .overview-section h2 {
+            color: var(--text-primary);
+        }
+
+        html[data-theme="dark"] footer {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar admin-sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">F</div>
+
+            <div>
+                <h2>FuturePath</h2>
+                <p>Administration</p>
+            </div>
+
+        </div>
+
+        <div class="sidebar-section">STUDENT VIEW</div>
+
+        <nav class="navigation">
+
+            <a href="/student/dashboard" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/student/mindlift" class="nav-item">
+                <i data-lucide="sparkles"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a href="/student/course-finder" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a href="/student/jobfinder" class="nav-item">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a href="/student/profile" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section admin-label">
+            ADMIN WORKSPACE
+        </div>
+
+        <nav class="navigation">
+
+            <a href="/admin/dashboard" class="nav-item active">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Dashboard Overview</span>
+            </a>
+
+            <a href="/admin/content" class="nav-item">
+                <i data-lucide="files"></i>
+                <span>Content Publishing</span>
+            </a>
+
+            <a href="/admin/students" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>Student Accounts</span>
+            </a>
+
+            <a href="/admin/reports" class="nav-item">
+                <i data-lucide="chart-column"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="/admin/profile" class="nav-item">
+                <i data-lucide="shield-check"></i>
+                <span>Admin Account</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/admin/settings" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="/admin/logout" class="nav-item logout">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN ADMIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar admin-topbar">
+
+            <div>
+                <p class="eyebrow">FUTUREPATH ADMINISTRATION</p>
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="admin-profile">
+
+                <a href="/admin/profile" aria-label="Open administrator profile">
+
+                    <div class="admin-avatar" id="dashboardAdminAvatar">
+                        <span id="dashboardAdminInitial">A</span>
+                    </div>
+
+                </a>
+
+                <div>
+                    <strong id="dashboardAdminName">
+                        Administrator
+                    </strong>
+
+                    <p>Management Workspace</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <!-- WELCOME -->
+            <section class="admin-welcome">
+
+                <div>
+
+                    <p class="eyebrow">ADMIN CONTROL CENTER</p>
+
+                    <h2>Welcome to FuturePath.</h2>
+
+                    <p>
+                        Manage students, publish educational content,
+                        monitor activities, and oversee the FuturePath
+                        platform in one place.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    <i data-lucide="layout-dashboard"></i>
+                </div>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="overview-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Platform Overview</h2>
+                        <p class="muted">
+                            A summary of platform activity
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="admin-stats">
+
+                    <div class="admin-stat-card">
+
+                        <div class="stat-icon purple">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <p>Total Students</p>
+                        <h3>0</h3>
+                        <span>Registered accounts</span>
+
+                    </div>
+
+                    <div class="admin-stat-card">
+
+                        <div class="stat-icon green">
+                            <i data-lucide="briefcase-business"></i>
+                        </div>
+
+                        <p>Job Listings</p>
+                        <h3>0</h3>
+                        <span>Published opportunities</span>
+
+                    </div>
+
+                    <div class="admin-stat-card">
+
+                        <div class="stat-icon orange">
+                            <i data-lucide="book-open"></i>
+                        </div>
+
+                        <p>Published Content</p>
+                        <h3>0</h3>
+                        <span>Learning resources</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MANAGEMENT -->
+            <section class="overview-section">
+
+                <h2>Management Center</h2>
+
+                <p class="muted">
+                    Access the main administrative tools.
+                </p>
+
+                <div class="management-grid">
+
+                    <a href="/admin/students" class="management-card">
+
+                        <div class="management-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+
+                        <h3>Student Accounts</h3>
+
+                        <p>
+                            View and manage registered student accounts.
+                        </p>
+
+                        <span>Manage students →</span>
+
+                    </a>
+
+                    <a href="/admin/content" class="management-card">
+
+                        <div class="management-icon">
+                            <i data-lucide="file-edit"></i>
+                        </div>
+
+                        <h3>Content Publishing</h3>
+
+                        <p>
+                            Manage MindLift, courses, and educational content.
+                        </p>
+
+                        <span>Manage content →</span>
+
+                    </a>
+
+                    <a href="/admin/reports" class="management-card">
+
+                        <div class="management-icon">
+                            <i data-lucide="chart-column"></i>
+                        </div>
+
+                        <h3>Reports and Analytics</h3>
+
+                        <p>
+                            Monitor student activity and platform performance.
+                        </p>
+
+                        <span>View reports →</span>
+
+                    </a>
+
+                    <a href="/admin/profile" class="management-card">
+
+                        <div class="management-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+
+                        <h3>Admin Account</h3>
+
+                        <p>
+                            Manage administrator profile information
+                            and account details.
+                        </p>
+
+                        <span>Manage profile →</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer>
+                © 2026 FuturePath Administration. All Rights Reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    // INITIALIZE ICONS
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+
+    // LOAD ADMIN PROFILE INFORMATION
+    async function loadDashboardAdminProfile() {
+
+        try {
+
+            const response = await fetch("/api/admin/profile", {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to load administrator profile.");
+            }
+
+            const data = await response.json();
+
+            const name = data.name || "Administrator";
+
+            document.getElementById("dashboardAdminName")
+                .textContent = name;
+
+            document.getElementById("dashboardAdminInitial")
+                .textContent = name.trim().charAt(0).toUpperCase();
+
+        } catch (error) {
+
+            console.error("Admin profile:", error);
+
+        }
+    }
+
+    // LOAD ADMIN PROFILE PICTURE
+    async function loadDashboardAdminPicture() {
+
+        try {
+
+            const response = await fetch(
+                "/api/admin/profile/picture",
+                { cache: "no-store" }
+            );
+
+            if (response.status === 404) {
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to load profile picture.");
+            }
+
+            const blob = await response.blob();
+            const imageUrl = URL.createObjectURL(blob);
+
+            const avatar = document.getElementById(
+                "dashboardAdminAvatar"
+            );
+
+            const image = document.createElement("img");
+
+            image.src = imageUrl;
+            image.alt = "Administrator profile picture";
+
+            avatar.innerHTML = "";
+            avatar.appendChild(image);
+
+        } catch (error) {
+
+            console.error("Admin picture:", error);
+
+        }
+    }
+
+    // INITIALIZE DASHBOARD
+    async function initializeAdminDashboard() {
+
+        await loadDashboardAdminProfile();
+        await loadDashboardAdminPicture();
+
+    }
+
+    initializeAdminDashboard();
+
+</script>
+
+</body>
+</html>

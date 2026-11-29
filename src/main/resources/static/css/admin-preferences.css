@@ -1,0 +1,140 @@
+/* =========================================
+   FUTUREPATH ADMIN PREFERENCES
+   ADMIN PAGES ONLY
+========================================= */
+
+/* LIGHT THEME */
+html[data-theme="light"] {
+    --main-background: #F8F3FA;
+    --card-background: #FFFFFF;
+    --text-primary: #49305F;
+    --text-secondary: #8C7899;
+    --border-color: #E9DCEF;
+
+    color-scheme: light;
+}
+
+/* DARK THEME */
+html[data-theme="dark"] {
+    --main-background: #19151F;
+    --card-background: #25202D;
+    --text-primary: #F2EAF8;
+    --text-secondary: #B9A9C7;
+    --border-color: #403449;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background: var(--main-background);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .main-content,
+html[data-theme="dark"] .content {
+    background: var(--main-background);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .topbar {
+    background: #211B29;
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] .sidebar {
+    background: linear-gradient(180deg, #30213D, #211829);
+}
+
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .admin-settings-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .feature-card {
+    background: var(--card-background);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] p,
+html[data-theme="dark"] label {
+    color: inherit;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background: #302A39;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #A99BB5;
+}
+
+/* =========================================
+   ACCENT COLORS
+========================================= */
+
+html[data-accent="purple"] {
+    --accent-purple: #A45BC4;
+    --deep-plum: #49305F;
+    --dusty-purple: #704786;
+    --light-purple: #D8BCE9;
+}
+
+html[data-accent="blue"] {
+    --accent-purple: #4285D4;
+    --deep-plum: #244B78;
+    --dusty-purple: #376BA5;
+    --light-purple: #C5DDF8;
+}
+
+html[data-accent="green"] {
+    --accent-purple: #329B73;
+    --deep-plum: #205C48;
+    --dusty-purple: #347B61;
+    --light-purple: #BDE8D4;
+}
+
+html[data-accent="pink"] {
+    --accent-purple: #D65C91;
+    --deep-plum: #793451;
+    --dusty-purple: #A84670;
+    --light-purple: #F5C5D9;
+}
+
+html[data-accent="orange"] {
+    --accent-purple: #D98538;
+    --deep-plum: #79451F;
+    --dusty-purple: #A9612B;
+    --light-purple: #F5D1AD;
+}
+
+/* ACCENT APPLICATION */
+html[data-accent] .profile-save-button,
+html[data-accent] .settings-save-button,
+html[data-accent] .primary-button,
+html[data-accent] .btn-primary {
+    background: var(--accent-purple);
+}
+
+/* SMOOTH TRANSITIONS */
+body,
+.main-content,
+.topbar,
+.profile-card,
+.admin-settings-card,
+input,
+textarea,
+select {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}

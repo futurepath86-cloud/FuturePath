@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | FuturePath</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 16px;
+            background: linear-gradient(135deg, #f9e5f2, #e9dcf5, #f5dce9);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 12px 40px rgba(73, 48, 95, 0.13);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand h1 {
+            color: #49305f;
+            font-size: 30px;
+            font-weight: 750;
+            letter-spacing: -1px;
+        }
+
+        .brand p {
+            color: #927e9d;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .form-heading {
+            margin-bottom: 25px;
+        }
+
+        .form-heading h2 {
+            color: #49305f;
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .form-heading p {
+            color: #92849b;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            color: #574466;
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e5d9eb;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            color: #49305f;
+            background: #fdfbfe;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #a45bc4;
+            box-shadow: 0 0 0 3px rgba(164, 91, 196, 0.12);
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #b7aabd;
+        }
+
+        .error-message,
+        .success-message {
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .error-message {
+            background: #fce8ef;
+            color: #a43e69;
+            border: 1px solid #f3c9da;
+        }
+
+        .success-message {
+            background: #eaf6ef;
+            color: #34734e;
+            border: 1px solid #cce8d5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #49305f, #a45bc4);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(73, 48, 95, 0.22);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #92849b;
+        }
+
+        .register-link a {
+            color: #914caf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 19px;
+            color: #a393ad;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #49305f;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="brand">
+        <h1>FuturePath</h1>
+        <p>Your future starts with the path you choose.</p>
+    </div>
+
+    <div class="form-heading">
+        <h2>Welcome Back!</h2>
+        <p>Log in to continue your journey with FuturePath.</p>
+    </div>
+
+    <div class="success-message"
+         th:if="${param.registered}">
+        Your account has been created successfully. You can now log in.
+    </div>
+
+    <div class="success-message"
+         th:if="${param.logout}">
+        You have successfully logged out.
+    </div>
+
+    <div class="error-message"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/student/login}" method="post">
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your registered email"
+                autocomplete="email"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Log In
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a th:href="@{/student/register}">Create Account</a>
+    </div>
+
+    <a th:href="@{/}" class="back-link">
+        Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

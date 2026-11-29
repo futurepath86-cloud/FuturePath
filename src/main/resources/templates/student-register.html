@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | FuturePath</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 16px;
+            background: linear-gradient(135deg, #f9e5f2, #e9dcf5, #f5dce9);
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 490px;
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 22px;
+            box-shadow: 0 12px 40px rgba(73, 48, 95, 0.13);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand h1 {
+            color: #49305f;
+            font-size: 30px;
+            font-weight: 750;
+            letter-spacing: -1px;
+        }
+
+        .brand p {
+            color: #927e9d;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .form-heading {
+            margin-bottom: 23px;
+        }
+
+        .form-heading h2 {
+            color: #49305f;
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
+
+        .form-heading p {
+            color: #92849b;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            color: #574466;
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e5d9eb;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            color: #49305f;
+            background: #fdfbfe;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #a45bc4;
+            box-shadow: 0 0 0 3px rgba(164, 91, 196, 0.12);
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #b7aabd;
+        }
+
+        .optional {
+            color: #a797b0;
+            font-weight: 400;
+            font-size: 11px;
+        }
+
+        .error-message {
+            background: #fce8ef;
+            color: #a43e69;
+            border: 1px solid #f3c9da;
+            padding: 11px 13px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #49305f, #a45bc4);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(73, 48, 95, 0.22);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #92849b;
+        }
+
+        .login-link a {
+            color: #914caf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 17px;
+            color: #a393ad;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #49305f;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="brand">
+        <h1>FuturePath</h1>
+        <p>Your future starts with the path you choose.</p>
+    </div>
+
+    <div class="form-heading">
+        <h2>Create Your Account</h2>
+        <p>Join FuturePath and start planning your future.</p>
+    </div>
+
+    <div class="error-message"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/student/register}" method="post">
+
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text"
+                   id="fullName"
+                   name="fullName"
+                   placeholder="Enter your full name"
+                   maxlength="255"
+                   autocomplete="name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   maxlength="255"
+                   autocomplete="email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Create a password (minimum 8 characters)"
+                   minlength="8"
+                   autocomplete="new-password"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="course">
+                Course
+                <span class="optional">(Optional)</span>
+            </label>
+            <input type="text"
+                   id="course"
+                   name="course"
+                   placeholder="Enter your chosen course">
+        </div>
+
+        <div class="form-group">
+            <label for="school">
+                School
+                <span class="optional">(Optional)</span>
+            </label>
+            <input type="text"
+                   id="school"
+                   name="school"
+                   placeholder="Enter your school">
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a th:href="@{/student/login}">Log in</a>
+    </div>
+
+    <a th:href="@{/}" class="back-link">
+        Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+/* Student-specific appearance preferences */
+
+:root {
+    --student-accent: #A45BC4;
+    --student-accent-light: #EDE1F5;
+}
+
+:root[data-accent="purple"] {
+    --student-accent: #A45BC4;
+    --student-accent-light: #EDE1F5;
+}
+
+:root[data-accent="blue"] {
+    --student-accent: #4285D4;
+    --student-accent-light: #E3F0FF;
+}
+
+:root[data-accent="green"] {
+    --student-accent: #399B75;
+    --student-accent-light: #E1F5EC;
+}
+
+:root[data-accent="pink"] {
+    --student-accent: #D66A9B;
+    --student-accent-light: #FCE6F0;
+}
+
+:root[data-accent="orange"] {
+    --student-accent: #D98A42;
+    --student-accent-light: #FFF0DF;
+}
+
+:root[data-theme="dark"] {
+    --main-background: #19151F;
+    --card-background: #26202E;
+    --text-primary: #F2EAF7;
+    --text-secondary: #B9A9C5;
+    --border-color: #403449;
+}
+
+:root[data-theme="dark"] body {
+    background: var(--main-background);
+    color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .content,
+:root[data-theme="dark"] .main-content {
+    background: var(--main-background);
+}
+
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .feature-card,
+:root[data-theme="dark"] .content-card,
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .settings-card {
+    background: var(--card-background);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+    background: #30283A;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+    color: #A99AB5;
+}
+
+:root[data-accent] .primary-button,
+:root[data-accent] .save-button {
+    background: var(--student-accent);
+}
+
+:root[data-accent] .active,
+:root[data-accent] .active-link {
+    color: var(--student-accent);
+}

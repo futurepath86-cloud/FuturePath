@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuturePath | Settings</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/settings.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <div>
+                <h2>FuturePath</h2>
+                <p>Student Career Companion</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">STUDENT VIEW</div>
+
+        <nav class="navigation">
+
+            <a th:href="@{/student/dashboard}" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a th:href="@{/student/mindlift}" class="nav-item">
+                <i data-lucide="sparkles"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a th:href="@{/student/course-finder}" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a th:href="@{/student/college-finder}" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>College Finder</span>
+            </a>
+
+            <a th:href="@{/student/applications}" class="nav-item">
+                <i data-lucide="clipboard-list"></i>
+                <span>College Applications</span>
+            </a>
+
+            <a th:href="@{/student/jobfinder}" class="nav-item">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a th:href="@{/student/profile}" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a th:href="@{/student/settings}" class="nav-item active">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a th:href="@{/student/logout}" class="nav-item">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your account and personalize your experience.</p>
+            </div>
+
+            <div class="profile-top">
+                <div class="profile-avatar"
+                     th:text="${studentName != null ? studentName.substring(0,1).toUpperCase() : 'S'}">
+                    S
+                </div>
+                <span th:text="${studentName}">Student</span>
+            </div>
+        </header>
+
+        <section class="settings-container">
+
+            <!-- ACCOUNT -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <h3>Account Information</h3>
+                        <p>Manage your FuturePath account.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info">
+                    <div>
+                        <span>Account Name</span>
+                        <strong th:text="${student.fullName}">Student Name</strong>
+                    </div>
+
+                    <div>
+                        <span>Email Address</span>
+                        <strong th:text="${student.email}">student@email.com</strong>
+                    </div>
+                </div>
+
+                <a th:href="@{/student/profile}" class="settings-link">
+                    Edit My Profile
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </section>
+
+            <!-- APPEARANCE -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="palette"></i>
+                    </div>
+
+                    <div>
+                        <h3>Appearance</h3>
+                        <p>Personalize the look of your dashboard.</p>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Display Theme</strong>
+                        <p>Choose your preferred dashboard appearance.</p>
+                    </div>
+
+                    <select id="theme">
+                        <option value="light">Light Mode</option>
+                        <option value="dark">Dark Mode</option>
+                    </select>
+                </div>
+
+                <div class="setting-row color-setting">
+                    <div>
+                        <strong>Accent Color</strong>
+                        <p>Choose a color for your interface.</p>
+                    </div>
+
+                    <div class="color-options">
+
+                        <button type="button"
+                                class="color-option purple"
+                                data-color="purple"
+                                aria-label="Purple"></button>
+
+                        <button type="button"
+                                class="color-option blue"
+                                data-color="blue"
+                                aria-label="Blue"></button>
+
+                        <button type="button"
+                                class="color-option green"
+                                data-color="green"
+                                aria-label="Green"></button>
+
+                        <button type="button"
+                                class="color-option pink"
+                                data-color="pink"
+                                aria-label="Pink"></button>
+
+                        <button type="button"
+                                class="color-option orange"
+                                data-color="orange"
+                                aria-label="Orange"></button>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- LANGUAGE -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="languages"></i>
+                    </div>
+
+                    <div>
+                        <h3>Language</h3>
+                        <p>Select your preferred language.</p>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Display Language</strong>
+                        <p>Choose the language for supported interface text.</p>
+                    </div>
+
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="fil">Filipino</option>
+                    </select>
+                </div>
+
+            </section>
+
+            <!-- PASSWORD -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="lock"></i>
+                    </div>
+
+                    <div>
+                        <h3>Password and Security</h3>
+                        <p>Keep your account secure.</p>
+                    </div>
+                </div>
+
+                <form id="passwordForm">
+
+                    <div class="password-grid">
+
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password"
+                                   id="currentPassword"
+                                   autocomplete="current-password"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password"
+                                   id="newPassword"
+                                   minlength="8"
+                                   autocomplete="new-password"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password"
+                                   id="confirmPassword"
+                                   minlength="8"
+                                   autocomplete="new-password"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="primary-button"
+                            id="passwordButton">
+                        Update Password
+                    </button>
+
+                    <p id="passwordMessage"
+                       class="settings-message"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- PRIVACY -->
+            <section class="settings-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h3>Privacy and Security</h3>
+                        <p>Information about your account protection.</p>
+                    </div>
+                </div>
+
+                <div class="privacy-item">
+                    <i data-lucide="shield"></i>
+                    <div>
+                        <strong>Protected Account</strong>
+                        <p>Your account requires authentication to access student features.</p>
+                    </div>
+                </div>
+
+                <div class="privacy-item">
+                    <i data-lucide="database"></i>
+                    <div>
+                        <strong>Personal Information</strong>
+                        <p>Your profile information is stored in your FuturePath account.</p>
+                    </div>
+                </div>
+
+                <div class="privacy-item">
+                    <i data-lucide="lock-keyhole"></i>
+                    <div>
+                        <strong>Password Protection</strong>
+                        <p>Your password is stored using secure password hashing.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ABOUT -->
+            <section class="settings-card about-card">
+
+                <div class="settings-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="info"></i>
+                    </div>
+
+                    <div>
+                        <h3>About FuturePath</h3>
+                        <p>Your Student Career Companion.</p>
+                    </div>
+                </div>
+
+                <h2>FuturePath</h2>
+
+                <p>
+                    FuturePath is a student-centered platform designed
+                    to help students explore courses, discover colleges,
+                    manage applications, develop themselves, and prepare
+                    for future career opportunities.
+                </p>
+
+                <span class="version-label">FuturePath | Student Platform</span>
+
+            </section>
+
+            <p id="settingsMessage"
+               class="settings-message"
+               role="status"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    lucide.createIcons();
+
+    const themeSelect = document.getElementById("theme");
+    const languageSelect = document.getElementById("language");
+    const colorButtons = document.querySelectorAll(".color-option");
+    const settingsMessage = document.getElementById("settingsMessage");
+
+    let currentSettings = {
+        theme: "light",
+        accentColor: "purple",
+        language: "en"
+    };
+
+    function applyAppearance() {
+        document.documentElement.dataset.theme = currentSettings.theme;
+        document.documentElement.dataset.accent = currentSettings.accentColor;
+    }
+
+    function selectColor(color) {
+        colorButtons.forEach(button => {
+            button.classList.toggle(
+                "selected",
+                button.dataset.color === color
+            );
+        });
+    }
+
+    function showSettingsMessage(text, success) {
+        settingsMessage.textContent = text;
+        settingsMessage.className = success
+            ? "settings-message success"
+            : "settings-message error";
+    }
+
+    async function loadSettings() {
+        try {
+            const response = await fetch("/api/student/settings");
+
+            if (!response.ok) {
+                throw new Error("Unable to load settings.");
+            }
+
+            const data = await response.json();
+
+            currentSettings = {
+                theme: data.theme || "light",
+                accentColor: data.accentColor || "purple",
+                language: data.language || "en"
+            };
+
+            themeSelect.value = currentSettings.theme;
+            languageSelect.value = currentSettings.language;
+
+            selectColor(currentSettings.accentColor);
+            applyAppearance();
+
+        } catch (error) {
+            showSettingsMessage(error.message, false);
+        }
+    }
+
+    async function saveSettings() {
+        try {
+            const response = await fetch("/api/student/settings", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(currentSettings)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to save settings.");
+            }
+
+            applyAppearance();
+            showSettingsMessage(result.message, true);
+
+        } catch (error) {
+            showSettingsMessage(error.message, false);
+        }
+    }
+
+    themeSelect.addEventListener("change", async () => {
+        const previous = currentSettings.theme;
+
+        currentSettings.theme = themeSelect.value;
+        applyAppearance();
+
+        try {
+            await saveSettings();
+        } catch (error) {
+            currentSettings.theme = previous;
+            themeSelect.value = previous;
+            applyAppearance();
+        }
+    });
+
+    languageSelect.addEventListener("change", () => {
+        currentSettings.language = languageSelect.value;
+        saveSettings();
+    });
+
+    colorButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            currentSettings.accentColor = button.dataset.color;
+            selectColor(currentSettings.accentColor);
+            saveSettings();
+        });
+    });
+
+    // CHANGE PASSWORD
+    const passwordForm = document.getElementById("passwordForm");
+    const passwordButton = document.getElementById("passwordButton");
+    const passwordMessage = document.getElementById("passwordMessage");
+
+    passwordForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const currentPassword =
+            document.getElementById("currentPassword").value;
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        passwordButton.disabled = true;
+        passwordButton.textContent = "Updating...";
+
+        try {
+            const response = await fetch(
+                "/api/student/settings/password",
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        currentPassword,
+                        newPassword,
+                        confirmPassword
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Password update failed.");
+            }
+
+            passwordMessage.textContent = result.message;
+            passwordMessage.className = "settings-message success";
+
+            passwordForm.reset();
+
+        } catch (error) {
+            passwordMessage.textContent = error.message;
+            passwordMessage.className = "settings-message error";
+        } finally {
+            passwordButton.disabled = false;
+            passwordButton.textContent = "Update Password";
+        }
+    });
+
+    loadSettings();
+</script>
+
+</body>
+</html>

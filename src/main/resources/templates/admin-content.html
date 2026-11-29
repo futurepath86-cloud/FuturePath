@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Content Management | FuturePath</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .content-header {
+            margin-bottom: 28px;
+        }
+
+        .content-header h1 {
+            color: #432d5c;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .content-header p {
+            color: #82758f;
+            font-size: 13px;
+        }
+
+        .content-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .content-stat {
+            background: linear-gradient(145deg, #fff, #f9f3fc);
+            border: 1px solid #dfcbed;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .content-stat span {
+            font-size: 12px;
+            color: #82758f;
+        }
+
+        .content-stat h2 {
+            color: #593b76;
+            font-size: 27px;
+            margin-top: 8px;
+        }
+
+        .content-panel {
+            background: #fff;
+            border: 1px solid #dfcbed;
+            border-radius: 17px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 16px rgba(70,45,95,.04);
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel-heading h2 {
+            color: #432d5c;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .content-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #593b76;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea,
+        .filter-control select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dfcbed;
+            border-radius: 10px;
+            outline: none;
+            background: #fdfbff;
+            color: #302044;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #9870bd;
+            box-shadow: 0 0 0 3px rgba(150,110,190,.12);
+        }
+
+        .content-button {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 17px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: .2s;
+        }
+
+        .content-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary-button {
+            background: linear-gradient(120deg, #7651a6, #593b76);
+            color: white;
+        }
+
+        .secondary-button {
+            background: #eee4f7;
+            color: #593b76;
+        }
+
+        .publish-button {
+            background: #e7f4eb;
+            color: #35764b;
+        }
+
+        .archive-button {
+            background: #f9eaf0;
+            color: #a54d6b;
+        }
+
+        .delete-button {
+            background: #fce8e8;
+            color: #a43d3d;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: end;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .filter-control {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 170px;
+        }
+
+        .filter-control label {
+            color: #593b76;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .content-table th {
+            background: #f5edf9;
+            color: #593b76;
+            text-align: left;
+            padding: 14px 12px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .content-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee5f3;
+            color: #59496b;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .content-table tr:hover td {
+            background: #fcf9ff;
+        }
+
+        .status-label {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-DRAFT {
+            background: #f1eafa;
+            color: #7651a6;
+        }
+
+        .status-PUBLISHED {
+            background: #e5f4e9;
+            color: #35764b;
+        }
+
+        .status-ARCHIVED {
+            background: #f9e5eb;
+            color: #a54d6b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons form {
+            display: inline;
+        }
+
+        .action-buttons .content-button {
+            padding: 7px 9px;
+            font-size: 10px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .success-message {
+            background: #e8f5eb;
+            color: #35764b;
+        }
+
+        .error-message {
+            background: #fce9eb;
+            color: #a43d4d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 15px;
+            color: #82758f;
+            font-size: 13px;
+        }
+
+        .empty-state i {
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .subcategory-help {
+            font-size: 11px;
+            color: #82758f;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 900px) {
+            .content-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .content-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .content-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .content-panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar admin-sidebar">
+
+        <div class="sidebar-brand">
+            <h2>FuturePath</h2>
+            <span>ADMINISTRATOR</span>
+        </div>
+
+        <div class="admin-label">STUDENT VIEW</div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/student/dashboard}" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Student Dashboard</span>
+            </a>
+
+            <a th:href="@{/student/mindlift}" class="nav-item">
+                <i data-lucide="heart"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a th:href="@{/student/course-finder}" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a th:href="@{/student/jobfinder}" class="nav-item">
+                <i data-lucide="briefcase"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a th:href="@{/student/profile}" class="nav-item">
+                <i data-lucide="user"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-label">ADMIN WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/admin/dashboard}" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a th:href="@{/admin/content}" class="nav-item active">
+                <i data-lucide="folder-kanban"></i>
+                <span>Content Management</span>
+            </a>
+
+            <a th:href="@{/admin/students}" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>Student Accounts</span>
+            </a>
+
+            <a th:href="@{/admin/reports}" class="nav-item">
+                <i data-lucide="chart-column"></i>
+                <span>Reports & Analytics</span>
+            </a>
+
+            <a th:href="@{/admin/account}" class="nav-item">
+                <i data-lucide="user-cog"></i>
+                <span>Admin Account</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a th:href="@{/admin/settings}" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a th:href="@{/admin/logout}" class="nav-item">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="admin-topbar">
+
+            <div>
+                <h2>Content Management</h2>
+                <p class="muted">
+                    Manage and publish FuturePath platform content.
+                </p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <p>System Manager</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="content-header">
+                <h1>Content Publishing Center</h1>
+                <p>
+                    Create, organize, update, and publish content for students.
+                </p>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div th:if="${success}"
+                 class="message success-message"
+                 th:text="${success}">
+            </div>
+
+            <div th:if="${error}"
+                 class="message error-message"
+                 th:text="${error}">
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="content-stats">
+
+                <div class="content-stat">
+                    <span>Total Content</span>
+                    <h2 th:text="${totalContent}">0</h2>
+                </div>
+
+                <div class="content-stat">
+                    <span>Drafts</span>
+                    <h2 th:text="${draftCount}">0</h2>
+                </div>
+
+                <div class="content-stat">
+                    <span>Published</span>
+                    <h2 th:text="${publishedCount}">0</h2>
+                </div>
+
+                <div class="content-stat">
+                    <span>Archived</span>
+                    <h2 th:text="${archivedCount}">0</h2>
+                </div>
+
+            </div>
+
+            <!-- ADD / EDIT CONTENT -->
+            <div class="content-panel" id="contentForm">
+
+                <div class="panel-heading">
+                    <h2 th:text="${editItem != null ? 'Edit Content' : 'Add New Content'}">
+                        Add New Content
+                    </h2>
+                </div>
+
+                <form th:action="@{/admin/content/save}"
+                      method="post"
+                      class="content-form">
+
+                    <input type="hidden"
+                           name="id"
+                           th:value="${editItem != null ? editItem.id : ''}">
+
+                    <!-- MAIN CATEGORY -->
+                    <div class="form-group">
+
+                        <label for="category">
+                            Content Category *
+                        </label>
+
+                        <select name="category"
+                                id="category"
+                                required>
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="MINDLIFT"
+                                th:selected="${editItem != null and editItem.category == 'MINDLIFT'}">
+                                MindLift Messages
+                            </option>
+
+                            <option value="COURSE"
+                                th:selected="${editItem != null and editItem.category == 'COURSE'}">
+                                Courses
+                            </option>
+
+                            <option value="COLLEGE"
+                                th:selected="${editItem != null and editItem.category == 'COLLEGE'}">
+                                Colleges
+                            </option>
+
+                            <option value="JOB"
+                                th:selected="${editItem != null and editItem.category == 'JOB'}">
+                                Job Opportunities
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- MINDLIFT SUBCATEGORY -->
+                    <div class="form-group"
+                         id="mindliftSubcategoryGroup"
+                         style="display: none;">
+
+                        <label for="subcategory">
+                            MindLift Category *
+                        </label>
+
+                        <select name="subcategory"
+                                id="subcategory">
+
+                            <option value="">
+                                Select MindLift category
+                            </option>
+
+                            <option th:each="sub : ${mindliftSubcategories}"
+                                    th:value="${sub}"
+                                    th:text="${sub}"
+                                    th:selected="${editItem != null and editItem.subcategory == sub}">
+                            </option>
+
+                        </select>
+
+                        <span class="subcategory-help">
+                            Choose which MindLift section this message belongs to.
+                        </span>
+
+                    </div>
+
+                    <!-- TITLE -->
+                    <div class="form-group">
+
+                        <label for="title">
+                            Content Title *
+                        </label>
+
+                        <input type="text"
+                               id="title"
+                               name="title"
+                               placeholder="Enter content title"
+                               maxlength="200"
+                               required
+                               th:value="${editItem != null ? editItem.title : ''}">
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group full">
+
+                        <label for="description">
+                            Short Description
+                        </label>
+
+                        <textarea id="description"
+                                  name="description"
+                                  placeholder="Write a short description..."
+                                  th:text="${editItem != null ? editItem.description : ''}">
+                        </textarea>
+
+                    </div>
+
+                    <!-- MAIN CONTENT -->
+                    <div class="form-group full">
+
+                        <label for="content">
+                            Main Content / Details
+                        </label>
+
+                        <textarea id="content"
+                                  name="content"
+                                  placeholder="Enter the complete content or details..."
+                                  th:text="${editItem != null ? editItem.content : ''}">
+                        </textarea>
+
+                    </div>
+
+                    <!-- LOCATION -->
+                    <div class="form-group">
+
+                        <label for="location">
+                            Location (Optional)
+                        </label>
+
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               placeholder="Enter location"
+                               th:value="${editItem != null ? editItem.location : ''}">
+
+                    </div>
+
+                    <!-- SOURCE URL -->
+                    <div class="form-group">
+
+                        <label for="sourceUrl">
+                            Source URL (Optional)
+                        </label>
+
+                        <input type="url"
+                               id="sourceUrl"
+                               name="sourceUrl"
+                               placeholder="https://example.com"
+                               th:value="${editItem != null ? editItem.sourceUrl : ''}">
+
+                    </div>
+
+                    <!-- APPLICATION URL -->
+                    <div class="form-group full">
+
+                        <label for="applicationUrl">
+                            Application / External Link (Optional)
+                        </label>
+
+                        <input type="url"
+                               id="applicationUrl"
+                               name="applicationUrl"
+                               placeholder="https://example.com/apply"
+                               th:value="${editItem != null ? editItem.applicationUrl : ''}">
+
+                    </div>
+
+                    <!-- FORM BUTTONS -->
+                    <div class="form-group full">
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+                            <button type="submit"
+                                    class="content-button primary-button">
+
+                                <i data-lucide="save"
+                                   style="width:15px;">
+                                </i>
+
+                                Save as Draft
+
+                            </button>
+
+                            <a th:href="@{/admin/content}"
+                               class="content-button secondary-button">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- CONTENT LIST -->
+            <div class="content-panel">
+
+                <div class="panel-heading">
+                    <h2>Published & Saved Content</h2>
+                </div>
+
+                <!-- FILTERS -->
+                <form th:action="@{/admin/content}"
+                      method="get"
+                      class="filter-row">
+
+                    <div class="filter-control">
+
+                        <label for="filterCategory">
+                            Category
+                        </label>
+
+                        <select id="filterCategory"
+                                name="category">
+
+                            <option value="">
+                                All Categories
+                            </option>
+
+                            <option value="MINDLIFT"
+                                th:selected="${selectedCategory == 'MINDLIFT'}">
+                                MindLift
+                            </option>
+
+                            <option value="COURSE"
+                                th:selected="${selectedCategory == 'COURSE'}">
+                                Courses
+                            </option>
+
+                            <option value="COLLEGE"
+                                th:selected="${selectedCategory == 'COLLEGE'}">
+                                Colleges
+                            </option>
+
+                            <option value="JOB"
+                                th:selected="${selectedCategory == 'JOB'}">
+                                Jobs
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-control">
+
+                        <label for="filterStatus">
+                            Publication Status
+                        </label>
+
+                        <select id="filterStatus"
+                                name="status">
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            <option value="DRAFT"
+                                th:selected="${selectedStatus == 'DRAFT'}">
+                                Draft
+                            </option>
+
+                            <option value="PUBLISHED"
+                                th:selected="${selectedStatus == 'PUBLISHED'}">
+                                Published
+                            </option>
+
+                            <option value="ARCHIVED"
+                                th:selected="${selectedStatus == 'ARCHIVED'}">
+                                Archived
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="content-button primary-button">
+
+                        <i data-lucide="filter"
+                           style="width:14px;">
+                        </i>
+
+                        Apply Filters
+
+                    </button>
+
+                    <a th:href="@{/admin/content}"
+                       class="content-button secondary-button">
+                        Clear
+                    </a>
+
+                </form>
+
+                <!-- CONTENT TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="content-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Subcategory</th>
+                                <th>Status</th>
+                                <th>Last Updated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="item : ${items}">
+
+                                <td th:text="${item.id}">
+                                    1
+                                </td>
+
+                                <td>
+                                    <strong th:text="${item.title}">
+                                        Sample Title
+                                    </strong>
+                                </td>
+
+                                <td th:text="${item.category}">
+                                    MINDLIFT
+                                </td>
+
+                                <td th:text="${item.subcategory != null ? item.subcategory : '—'}">
+                                    Feeling Drained
+                                </td>
+
+                                <td>
+
+                                    <span class="status-label"
+                                          th:classappend="' status-' + ${item.status}"
+                                          th:text="${item.status}">
+                                        DRAFT
+                                    </span>
+
+                                </td>
+
+                                <td th:text="${#temporals.format(item.updatedAt, 'MMM dd, yyyy HH:mm')}">
+                                    Nov 21, 2026
+                                </td>
+
+                                <td>
+
+                                    <div class="action-buttons">
+
+                                        <a th:href="@{/admin/content/edit/{id}(id=${item.id})}"
+                                           class="content-button secondary-button">
+                                            Edit
+                                        </a>
+
+                                        <form th:if="${item.status != 'PUBLISHED'}"
+                                              th:action="@{/admin/content/{id}/publish(id=${item.id})}"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="content-button publish-button">
+                                                Publish
+                                            </button>
+
+                                        </form>
+
+                                        <form th:if="${item.status != 'ARCHIVED'}"
+                                              th:action="@{/admin/content/{id}/archive(id=${item.id})}"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="content-button archive-button">
+                                                Archive
+                                            </button>
+
+                                        </form>
+
+                                        <form th:action="@{/admin/content/{id}/delete(id=${item.id})}"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to delete this content permanently?');">
+
+                                            <button type="submit"
+                                                    class="content-button delete-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- EMPTY STATE -->
+                            <tr th:if="${#lists.isEmpty(items)}">
+
+                                <td colspan="7">
+
+                                    <div class="empty-state">
+
+                                        <i data-lucide="folder-open"
+                                           style="width:35px;height:35px;">
+                                        </i>
+
+                                        <strong>No content found.</strong>
+
+                                        <p>
+                                            Add your first content entry using the form above.
+                                        </p>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer style="text-align:center; padding:20px; font-size:11px;">
+                © 2026 FuturePath. All rights reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        // MINDLIFT SUBCATEGORY SELECTOR
+
+        const categorySelect =
+            document.getElementById("category");
+
+        const subcategoryGroup =
+            document.getElementById("mindliftSubcategoryGroup");
+
+        const subcategorySelect =
+            document.getElementById("subcategory");
+
+        function updateMindLiftCategory() {
+
+            const isMindLift =
+                categorySelect.value === "MINDLIFT";
+
+            subcategoryGroup.style.display =
+                isMindLift ? "flex" : "none";
+
+            subcategorySelect.required = isMindLift;
+
+            if (!isMindLift) {
+                subcategorySelect.value = "";
+            }
+        }
+
+        categorySelect.addEventListener(
+            "change",
+            updateMindLiftCategory
+        );
+
+        // INITIALIZE CATEGORY VISIBILITY
+        updateMindLiftCategory();
+
+        // SCROLL TO FORM WHEN EDITING
+
+        if (window.location.pathname.includes("/edit/")) {
+
+            const contentForm =
+                document.getElementById("contentForm");
+
+            contentForm.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

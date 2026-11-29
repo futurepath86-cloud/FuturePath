@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | FuturePath</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-preferences.css}">
+    <script defer th:src="@{/js/admin-preferences.js}"></script>
+
+    <style>
+        :root {
+            --settings-purple: #76518f;
+            --settings-purple-dark: #49305f;
+            --settings-lavender: #f4eef9;
+            --settings-border: #eadff0;
+            --settings-muted: #897d92;
+            --settings-surface: #ffffff;
+            --settings-background: #faf8fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--settings-background);
+            color: #35283e;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 255px;
+            min-width: 255px;
+            height: 100vh;
+            padding: 30px 18px;
+            background: linear-gradient(180deg, #67447d, #402b53);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 5px 12px 32px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .sidebar-header h2 {
+            color: white;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -.6px;
+            margin: 0 0 6px;
+        }
+
+        .sidebar-header span {
+            color: rgba(255,255,255,.7);
+            font-size: 12px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 30px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 47px;
+            width: 100%;
+            padding: 12px 15px;
+            color: rgba(255,255,255,.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: .2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,.12);
+            color: white;
+            transform: translateX(2px);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background: rgba(255,255,255,.18);
+            font-weight: 650;
+            box-shadow: inset 3px 0 #e4c9f4;
+        }
+
+        .nav-icon {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.15);
+        }
+
+        .logout-link:hover {
+            background: rgba(220, 80, 100, .18);
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 76px;
+            min-height: 76px;
+            padding: 0 42px;
+            background: #fff;
+            border-bottom: 1px solid var(--settings-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 650;
+            color: var(--settings-purple-dark);
+        }
+
+        .topbar-label {
+            font-size: 12px;
+            color: var(--settings-muted);
+        }
+
+        .settings-content {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 38px 42px 60px;
+        }
+
+        .breadcrumb {
+            color: var(--settings-muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb span {
+            color: var(--settings-purple);
+            font-weight: 650;
+        }
+
+        .settings-heading {
+            margin-bottom: 30px;
+        }
+
+        .settings-heading h1 {
+            margin: 0 0 8px;
+            color: var(--settings-purple-dark);
+            font-size: 29px;
+            font-weight: 750;
+            letter-spacing: -.7px;
+        }
+
+        .settings-heading p {
+            margin: 0;
+            color: var(--settings-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        /* SETTINGS CARDS */
+
+        .admin-settings-card {
+            background: var(--settings-surface);
+            border: 1px solid var(--settings-border);
+            border-radius: 15px;
+            padding: 27px 30px;
+            box-shadow: 0 3px 14px rgba(69, 42, 85, .035);
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .admin-settings-card:hover {
+            border-color: #d9c7e5;
+            box-shadow: 0 6px 20px rgba(69, 42, 85, .055);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 12px;
+            background: var(--settings-lavender);
+            color: var(--settings-purple);
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .card-heading h2 {
+            margin: 1px 0 6px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--settings-purple-dark);
+        }
+
+        .section-description {
+            margin: 0;
+            color: var(--settings-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .card-divider {
+            border: 0;
+            border-top: 1px solid #f0eaf3;
+            margin: 0 0 22px;
+        }
+
+        /* FIELDS */
+
+        .setting-field {
+            margin-bottom: 20px;
+            max-width: 560px;
+        }
+
+        .setting-field:last-of-type {
+            margin-bottom: 22px;
+        }
+
+        .setting-field label {
+            display: block;
+            color: #51435b;
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 9px;
+        }
+
+        .setting-field input,
+        .setting-field select {
+            display: block;
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 14px;
+            border: 1px solid #e4d9eb;
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: #403349;
+            font: inherit;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .setting-field input:focus,
+        .setting-field select:focus {
+            border-color: #9b70b2;
+            box-shadow: 0 0 0 3px rgba(155,112,178,.12);
+        }
+
+        .setting-field input::placeholder {
+            color: #b2a7b9;
+        }
+
+        .account-information {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px;
+            background: #fbf9fc;
+            border: 1px solid #f0eaf3;
+            border-radius: 10px;
+        }
+
+        .account-information strong {
+            display: block;
+            color: #51435b;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .account-email {
+            color: var(--settings-muted);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
+        .account-status {
+            background: #e9f7ef;
+            color: #28794c;
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* BUTTONS */
+
+        .settings-save-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 42px;
+            padding: 10px 19px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--accent-purple, #8b5ba4);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 650;
+            transition: .2s ease;
+        }
+
+        .settings-save-button:hover {
+            filter: brightness(.94);
+            transform: translateY(-1px);
+        }
+
+        .settings-save-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .settings-message {
+            min-height: 18px;
+            margin: 12px 0 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .settings-message.success {
+            color: #218653;
+        }
+
+        .settings-message.error {
+            color: #d14343;
+        }
+
+        /* PASSWORD */
+
+        .password-note {
+            background: #f8f4fb;
+            border-left: 3px solid #a27ab5;
+            border-radius: 5px;
+            padding: 12px 14px;
+            color: #786a82;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0 0 22px;
+            max-width: 560px;
+        }
+
+        /* ABOUT */
+
+        .about-description {
+            color: #75677e;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 720px;
+        }
+
+        .about-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .about-meta-item {
+            padding: 12px 15px;
+            background: #faf7fc;
+            border: 1px solid #eee5f2;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #75677e;
+        }
+
+        .about-meta-item strong {
+            color: #49305f;
+            margin-right: 5px;
+        }
+
+        .settings-footer {
+            text-align: center;
+            color: #a196aa;
+            font-size: 11px;
+            padding: 28px 0 0;
+        }
+
+        /* DARK MODE */
+
+        html[data-theme="dark"] body {
+            background: #17131d;
+            color: #eee6f3;
+        }
+
+        html[data-theme="dark"] .topbar,
+        html[data-theme="dark"] .admin-settings-card {
+            background: #241d2c;
+            border-color: #40344a;
+        }
+
+        html[data-theme="dark"] .topbar h3,
+        html[data-theme="dark"] .settings-heading h1,
+        html[data-theme="dark"] .card-heading h2 {
+            color: #eadcf5;
+        }
+
+        html[data-theme="dark"] .settings-heading p,
+        html[data-theme="dark"] .section-description,
+        html[data-theme="dark"] .breadcrumb,
+        html[data-theme="dark"] .account-email {
+            color: #b7a8c2;
+        }
+
+        html[data-theme="dark"] .setting-field label {
+            color: #e3d7ec;
+        }
+
+        html[data-theme="dark"] .setting-field input,
+        html[data-theme="dark"] .setting-field select {
+            background: #302638;
+            border-color: #51415c;
+            color: #f2eaf7;
+        }
+
+        html[data-theme="dark"] .account-information,
+        html[data-theme="dark"] .about-meta-item {
+            background: #2c2334;
+            border-color: #493b52;
+        }
+
+        html[data-theme="dark"] .account-information strong,
+        html[data-theme="dark"] .about-meta-item strong {
+            color: #e7d9ef;
+        }
+
+        html[data-theme="dark"] .card-icon {
+            background: #3a2b46;
+            color: #d8b8eb;
+        }
+
+        html[data-theme="dark"] .card-divider {
+            border-color: #40344a;
+        }
+
+        html[data-theme="dark"] .password-note {
+            background: #302638;
+            color: #c7b6d2;
+        }
+
+        html[data-theme="dark"] .about-description {
+            color: #c1b2ca;
+        }
+
+        html[data-theme="dark"] .settings-footer {
+            color: #96869f;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .main-content {
+                margin-left: 220px;
+                width: calc(100% - 220px);
+            }
+
+            .settings-content {
+                padding: 30px 25px 45px;
+            }
+
+            .topbar {
+                padding: 0 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 72px;
+                min-width: 72px;
+                padding: 22px 9px;
+            }
+
+            .sidebar-header {
+                padding: 5px 0 25px;
+                text-align: center;
+            }
+
+            .sidebar-header h2 {
+                font-size: 12px;
+                letter-spacing: 0;
+            }
+
+            .sidebar-header span,
+            .nav-link span {
+                display: none;
+            }
+
+            .sidebar-nav {
+                margin-top: 20px;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 12px 8px;
+            }
+
+            .main-content {
+                margin-left: 72px;
+                width: calc(100% - 72px);
+            }
+
+            .settings-content {
+                padding: 25px 16px 35px;
+            }
+
+            .topbar {
+                height: 65px;
+                min-height: 65px;
+                padding: 0 17px;
+            }
+
+            .settings-heading h1 {
+                font-size: 24px;
+            }
+
+            .admin-settings-card {
+                padding: 21px 18px;
+            }
+
+            .account-information {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>FuturePath</h2>
+            <span>Administrator Workspace</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/admin/dashboard}" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+
+            <a th:href="@{/admin/profile}" class="nav-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+                <span>My Profile</span>
+            </a>
+
+            <a th:href="@{/admin/settings}" class="nav-link active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.7-.9l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.1-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 .9-1.7l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.7.9l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .1 1.8l.1.2v3.4z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a th:href="@{/admin/logout}" class="nav-link logout-link">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                </svg>
+                <span>Log Out</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h3>Administrator Settings</h3>
+            <span class="topbar-label">Manage your account preferences</span>
+        </header>
+
+        <div class="settings-content">
+
+            <div class="breadcrumb">
+                Administrator / <span>Settings</span>
+            </div>
+
+            <div class="settings-heading">
+                <h1>Settings</h1>
+                <p>Manage your account, personalize your workspace, and protect your administrator access.</p>
+            </div>
+
+            <div class="settings-layout">
+
+                <!-- ACCOUNT INFORMATION -->
+                <section class="admin-settings-card">
+
+                    <div class="card-heading">
+                        <div class="card-icon">01</div>
+                        <div>
+                            <h2>Account Information</h2>
+                            <p class="section-description">
+                                Your administrator account details.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="account-information">
+                        <div>
+                            <strong>Email Address</strong>
+                            <p class="account-email"
+                               id="adminEmail"
+                               th:text="${adminEmail}">
+                                admin@example.com
+                            </p>
+                        </div>
+
+                        <span class="account-status">Administrator</span>
+                    </div>
+
+                </section>
+
+                <!-- APPEARANCE -->
+                <section class="admin-settings-card">
+
+                    <div class="card-heading">
+                        <div class="card-icon">02</div>
+                        <div>
+                            <h2>Appearance</h2>
+                            <p class="section-description">
+                                Customize the appearance of your administrator dashboard.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <div class="setting-field">
+                        <label for="theme">Display Theme</label>
+                        <select id="theme">
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="accentColor">Accent Color</label>
+                        <select id="accentColor">
+                            <option value="purple">Purple</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="pink">Pink</option>
+                            <option value="orange">Orange</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="settings-save-button"
+                            id="saveAppearance">
+                        Save Appearance
+                    </button>
+
+                    <p class="settings-message"
+                       id="appearanceMessage"
+                       aria-live="polite"></p>
+
+                </section>
+
+                <!-- LANGUAGE -->
+                <section class="admin-settings-card">
+
+                    <div class="card-heading">
+                        <div class="card-icon">03</div>
+                        <div>
+                            <h2>Language</h2>
+                            <p class="section-description">
+                                Select your preferred language for your account.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <div class="setting-field">
+                        <label for="language">Preferred Language</label>
+                        <select id="language">
+                            <option value="en">English</option>
+                            <option value="fil">Filipino</option>
+                        </select>
+                    </div>
+
+                    <button type="button"
+                            class="settings-save-button"
+                            id="saveLanguage">
+                        Save Language
+                    </button>
+
+                    <p class="settings-message"
+                       id="languageMessage"
+                       aria-live="polite"></p>
+
+                </section>
+
+                <!-- PASSWORD AND SECURITY -->
+                <section class="admin-settings-card">
+
+                    <div class="card-heading">
+                        <div class="card-icon">04</div>
+                        <div>
+                            <h2>Password and Security</h2>
+                            <p class="section-description">
+                                Update your administrator password.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="password-note">
+                        For account security, enter your current password before choosing a new one.
+                        Your new password must contain at least 8 characters.
+                    </p>
+
+                    <div class="setting-field">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password"
+                               id="currentPassword"
+                               placeholder="Enter current password"
+                               autocomplete="current-password">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="newPassword">New Password</label>
+                        <input type="password"
+                               id="newPassword"
+                               placeholder="Enter new password"
+                               autocomplete="new-password">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password"
+                               id="confirmPassword"
+                               placeholder="Confirm new password"
+                               autocomplete="new-password">
+                    </div>
+
+                    <button type="button"
+                            class="settings-save-button"
+                            id="changePassword">
+                        Update Password
+                    </button>
+
+                    <p class="settings-message"
+                       id="passwordMessage"
+                       aria-live="polite"></p>
+
+                </section>
+
+                <!-- PRIVACY -->
+                <section class="admin-settings-card">
+
+                    <div class="card-heading">
+                        <div class="card-icon">05</div>
+                        <div>
+                            <h2>Privacy and Security</h2>
+                            <p class="section-description">
+                                Protect your administrator account.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="about-description">
+                        Your administrator credentials should remain private.
+                        Avoid sharing your login information and always log out
+                        when accessing FuturePath from a shared computer.
+                    </p>
+
+                </section>
+
+                <!-- ABOUT -->
+                <section class="admin-settings-card">
+
+                    <div class="card-heading">
+                        <div class="card-icon">06</div>
+                        <div>
+                            <h2>About FuturePath</h2>
+                            <p class="section-description">
+                                Information about the platform.
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr class="card-divider">
+
+                    <p class="about-description">
+                        FuturePath helps students explore college courses,
+                        discover educational opportunities, prepare for future
+                        careers, and support their personal growth.
+                    </p>
+
+                    <div class="about-meta">
+                        <div class="about-meta-item">
+                            <strong>Application:</strong> FuturePath
+                        </div>
+                        <div class="about-meta-item">
+                            <strong>Account Type:</strong> Administrator
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="settings-footer">
+                FuturePath Administrator Workspace
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const SETTINGS_API = "/api/admin/settings";
+
+    function showMessage(elementId, message, success) {
+        const element = document.getElementById(elementId);
+
+        element.textContent = message;
+        element.className =
+            "settings-message " + (success ? "success" : "error");
+    }
+
+    async function loadAdminSettings() {
+        try {
+            const response = await fetch(SETTINGS_API, {
+                method: "GET",
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to load administrator settings.");
+            }
+
+            const data = await response.json();
+
+            document.getElementById("theme").value =
+                data.theme || "light";
+
+            document.getElementById("accentColor").value =
+                data.accentColor || "purple";
+
+            document.getElementById("language").value =
+                data.language || "en";
+
+            if (window.AdminPreferences) {
+                window.AdminPreferences.apply(data);
+            }
+
+        } catch (error) {
+            console.error(error);
+            showMessage("appearanceMessage", error.message, false);
+        }
+    }
+
+    async function savePreferences(messageElement) {
+        const button = messageElement === "languageMessage"
+            ? document.getElementById("saveLanguage")
+            : document.getElementById("saveAppearance");
+
+        const theme = document.getElementById("theme").value;
+        const accentColor = document.getElementById("accentColor").value;
+        const language = document.getElementById("language").value;
+
+        button.disabled = true;
+
+        try {
+            const response = await fetch(SETTINGS_API, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    theme,
+                    accentColor,
+                    language
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to save preferences."
+                );
+            }
+
+            if (window.AdminPreferences) {
+                window.AdminPreferences.apply(data);
+            }
+
+            showMessage(
+                messageElement,
+                data.message || "Preferences saved successfully.",
+                true
+            );
+
+        } catch (error) {
+            showMessage(messageElement, error.message, false);
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    document.getElementById("saveAppearance")
+        .addEventListener("click", function () {
+            savePreferences("appearanceMessage");
+        });
+
+    document.getElementById("saveLanguage")
+        .addEventListener("click", function () {
+            savePreferences("languageMessage");
+        });
+
+    document.getElementById("changePassword")
+        .addEventListener("click", async function () {
+            const button = this;
+
+            const currentPassword =
+                document.getElementById("currentPassword").value;
+
+            const newPassword =
+                document.getElementById("newPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showMessage(
+                    "passwordMessage",
+                    "Please complete all password fields.",
+                    false
+                );
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                showMessage(
+                    "passwordMessage",
+                    "Your new password must contain at least 8 characters.",
+                    false
+                );
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showMessage(
+                    "passwordMessage",
+                    "The new passwords do not match.",
+                    false
+                );
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+                const response = await fetch(
+                    SETTINGS_API + "/password",
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            currentPassword,
+                            newPassword,
+                            confirmPassword
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.message || "Unable to update password."
+                    );
+                }
+
+                showMessage(
+                    "passwordMessage",
+                    data.message,
+                    true
+                );
+
+                document.getElementById("currentPassword").value = "";
+                document.getElementById("newPassword").value = "";
+                document.getElementById("confirmPassword").value = "";
+
+            } catch (error) {
+                showMessage(
+                    "passwordMessage",
+                    error.message,
+                    false
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+    loadAdminSettings();
+</script>
+
+</body>
+</html>

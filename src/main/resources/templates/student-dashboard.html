@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuturePath | Student Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/student-preferences.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer th:src="@{/js/student-preferences.js}"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+
+            <div>
+                <h2>FuturePath</h2>
+                <p>Student Career Companion</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">STUDENT VIEW</div>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+
+            <a th:href="@{/student/dashboard}" class="nav-item active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a th:href="@{/student/mindlift}" class="nav-item">
+                <i data-lucide="sparkles"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a th:href="@{/student/course-finder}" class="nav-item">
+                <i data-lucide="book-open"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a th:href="@{/student/college-finder}" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>College Finder</span>
+            </a>
+
+            <a th:href="@{/student/jobfinder}" class="nav-item">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a th:href="@{/student/profile}" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <a th:href="@{/student/settings}" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a th:href="@{/student/logout}" class="nav-item logout">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">STUDENT CAREER COMPANION</p>
+                <h1>Overview</h1>
+
+                <p class="muted" style="margin-top: 5px; margin-bottom: 0;">
+                    Welcome back,
+                    <strong th:text="${studentName}">Student</strong>!
+                </p>
+            </div>
+
+            <a th:href="@{/student/profile}"
+               class="profile-button"
+               th:text="${studentInitial}"
+               th:title="${studentName}"
+               th:aria-label="${'Profile of ' + studentName}"
+               style="text-decoration: none;">
+                S
+            </a>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="content">
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-banner">
+
+                <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+
+                <h2>
+                    Small steps today.<br>
+                    Big dreams tomorrow.
+                </h2>
+
+                <p>
+                    Discover the right course, stay motivated,
+                    and explore careers for your future.
+                </p>
+
+                <a th:href="@{/student/course-finder}"
+                   class="primary-button">
+                    Find My Course
+                </a>
+
+            </div>
+
+
+            <!-- PROGRESS OVERVIEW -->
+            <section class="overview-section">
+
+                <h2>Your progress at a glance</h2>
+
+                <p class="muted">
+                    Your saved plans and activities
+                </p>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <i data-lucide="bookmark"></i>
+                        <p>Saved Jobs</p>
+                        <h3>0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <i data-lucide="briefcase"></i>
+                        <p>Job Applications</p>
+                        <h3>0</h3>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURE EXPLORATION -->
+            <section class="overview-section">
+
+                <h2>Explore your FuturePath</h2>
+
+                <div class="feature-grid">
+
+                    <a th:href="@{/student/mindlift}"
+                       class="feature-card">
+
+                        <i data-lucide="sparkles"></i>
+
+                        <h3>MindLift</h3>
+
+                        <p>
+                            Find encouragement and motivation.
+                        </p>
+
+                    </a>
+
+
+                    <a th:href="@{/student/course-finder}"
+                       class="feature-card">
+
+                        <i data-lucide="book-open"></i>
+
+                        <h3>Course Finder</h3>
+
+                        <p>
+                            Explore college programs and courses.
+                        </p>
+
+                    </a>
+
+
+                    <a th:href="@{/student/college-finder}"
+                       class="feature-card">
+
+                        <i data-lucide="school"></i>
+
+                        <h3>College Finder</h3>
+
+                        <p>
+                            Discover colleges and campuses.
+                        </p>
+
+                    </a>
+
+
+                    <a th:href="@{/student/jobfinder}"
+                       class="feature-card">
+
+                        <i data-lucide="briefcase-business"></i>
+
+                        <h3>JobFinder</h3>
+
+                        <p>
+                            Explore graduate opportunities.
+                        </p>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 FuturePath. All Rights Reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ICON INITIALIZATION -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+
+</body>
+</html>

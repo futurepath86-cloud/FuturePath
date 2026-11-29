@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FuturePath | Course Finder</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/course-finder.css}">
+    <link rel="stylesheet" th:href="@{/css/student-preferences.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer th:src="@{/js/student-preferences.js}"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <div>
+                <h2>FuturePath</h2>
+                <p>Student Career Companion</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">STUDENT VIEW</div>
+
+        <nav class="navigation">
+
+            <a th:href="@{/student/dashboard}" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Overview</span>
+            </a>
+
+            <a th:href="@{/student/mindlift}" class="nav-item">
+                <i data-lucide="sparkles"></i>
+                <span>MindLift</span>
+            </a>
+
+            <a th:href="@{/student/course-finder}" class="nav-item active">
+                <i data-lucide="book-open"></i>
+                <span>Course Finder</span>
+            </a>
+
+            <a th:href="@{/student/college-finder}" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>College Finder</span>
+            </a>
+
+            <a th:href="@{/student/jobfinder}" class="nav-item">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Opportunities</span>
+            </a>
+
+            <a th:href="@{/student/profile}" class="nav-item">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a th:href="@{/student/settings}" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+            <a th:href="@{/student/logout}" class="nav-item logout">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">EXPLORE YOUR POSSIBILITIES</p>
+                <h1>Course Finder</h1>
+                <p class="muted">
+                    An interactive guide to discovering your future college program.
+                </p>
+            </div>
+
+            <a th:href="@{/student/dashboard}" class="course-back-link">
+                <i data-lucide="arrow-left"></i>
+                Dashboard
+            </a>
+        </header>
+
+
+        <section class="course-content">
+
+            <!-- INTRODUCTION -->
+            <section class="course-intro">
+
+                <div class="course-intro-text">
+                    <span class="course-label">YOUR EDUCATIONAL JOURNEY</span>
+
+                    <h2>Discover the course that could shape your future.</h2>
+
+                    <p>
+                        Explore different academic programs, understand what
+                        each course offers, and discover possible career paths.
+                        Take your time reading. Your future deserves thoughtful
+                        decisions.
+                    </p>
+
+                    <div class="course-intro-details">
+                        <span>
+                            <i data-lucide="book-open"></i>
+                            2 Educational Volumes
+                        </span>
+
+                        <span>
+                            <i data-lucide="graduation-cap"></i>
+                            12 Course Categories
+                        </span>
+
+                        <span>
+                            <i data-lucide="brain"></i>
+                            2 Knowledge Quizzes
+                        </span>
+                    </div>
+                </div>
+
+                <div class="course-intro-decoration">
+                    <i data-lucide="book-open-check"></i>
+                </div>
+
+            </section>
+
+
+            <!-- BOOKSHELF -->
+            <section class="course-library" id="courseLibrary">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="course-label">THE COURSE COLLECTION</span>
+                        <h2>Choose your volume</h2>
+                        <p>
+                            Each volume explores a different group of
+                            college programs.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="volume-grid">
+
+                    <!-- VOLUME 01 -->
+                    <article class="volume-card academic-volume">
+
+                        <div class="volume-cover">
+
+                            <span class="volume-number">VOLUME 01</span>
+
+                            <div class="volume-cover-art">
+                                <i data-lucide="landmark"></i>
+                                <i data-lucide="book-open"></i>
+                                <i data-lucide="atom"></i>
+                            </div>
+
+                            <div class="volume-cover-title">
+                                <span>FUTUREPATH COURSE COLLECTION</span>
+                                <h3>Academic &amp; Theoretical Programs</h3>
+                                <p>Knowledge • Research • Discovery</p>
+                            </div>
+
+                            <div class="cover-bottom">
+                                <span>VOLUME ONE</span>
+                                <span>01</span>
+                            </div>
+
+                        </div>
+
+                        <div class="volume-information">
+
+                            <div>
+                                <span class="volume-tag">ACADEMIC PATHWAYS</span>
+                                <h3>Academic &amp; Theoretical Programs</h3>
+                                <p>
+                                    Explore programs focused on academic
+                                    knowledge, theories, research, and
+                                    intellectual development.
+                                </p>
+                            </div>
+
+                            <div class="volume-meta">
+                                <span>
+                                    <i data-lucide="layers"></i>
+                                    5 Categories
+                                </span>
+
+                                <span>
+                                    <i data-lucide="clipboard-check"></i>
+                                    70-Question Quiz
+                                </span>
+                            </div>
+
+                            <button type="button"
+                                    class="open-volume-button"
+                                    data-open-volume="academic">
+                                Open Volume 01
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- VOLUME 02 -->
+                    <article class="volume-card applied-volume">
+
+                        <div class="volume-cover">
+
+                            <span class="volume-number">VOLUME 02</span>
+
+                            <div class="volume-cover-art">
+                                <i data-lucide="wrench"></i>
+                                <i data-lucide="lightbulb"></i>
+                                <i data-lucide="briefcase-business"></i>
+                            </div>
+
+                            <div class="volume-cover-title">
+                                <span>FUTUREPATH COURSE COLLECTION</span>
+                                <h3>Applied &amp; Skill-Based Programs</h3>
+                                <p>Practice • Innovation • Skills</p>
+                            </div>
+
+                            <div class="cover-bottom">
+                                <span>VOLUME TWO</span>
+                                <span>02</span>
+                            </div>
+
+                        </div>
+
+                        <div class="volume-information">
+
+                            <div>
+                                <span class="volume-tag">PRACTICAL PATHWAYS</span>
+                                <h3>Applied &amp; Skill-Based Programs</h3>
+                                <p>
+                                    Discover programs that emphasize
+                                    hands-on learning, practical skills,
+                                    technical knowledge, and application.
+                                </p>
+                            </div>
+
+                            <div class="volume-meta">
+                                <span>
+                                    <i data-lucide="layers"></i>
+                                    7 Categories
+                                </span>
+
+                                <span>
+                                    <i data-lucide="clipboard-check"></i>
+                                    70-Question Quiz
+                                </span>
+                            </div>
+
+                            <button type="button"
+                                    class="open-volume-button"
+                                    data-open-volume="applied">
+                                Open Volume 02
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOOK READER -->
+            <section class="book-reader-section" id="bookReader" hidden>
+
+                <div class="reader-header">
+
+                    <button type="button"
+                            class="reader-back-button"
+                            id="backToLibrary">
+                        <i data-lucide="arrow-left"></i>
+                        Back to Bookshelf
+                    </button>
+
+                    <div class="reader-volume-info">
+                        <span id="readerVolumeLabel">VOLUME 01</span>
+                        <h2 id="readerVolumeTitle">Academic &amp; Theoretical Programs</h2>
+                    </div>
+
+                    <button type="button"
+                            class="reader-toc-button"
+                            id="toggleTableOfContents">
+                        <i data-lucide="list"></i>
+                        Table of Contents
+                    </button>
+
+                </div>
+
+
+                <div class="reader-layout">
+
+                    <!-- TABLE OF CONTENTS -->
+                    <aside class="reader-toc" id="readerToc">
+
+                        <div class="toc-heading">
+                            <h3>Contents</h3>
+                            <button type="button"
+                                    id="closeTableOfContents"
+                                    aria-label="Close table of contents">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+
+                        <div id="tocList" class="toc-list">
+                            <p class="empty-reader-message">
+                                Choose a volume to view its chapters.
+                            </p>
+                        </div>
+
+                        <div class="reader-progress">
+                            <div class="progress-heading">
+                                <span>Reading Progress</span>
+                                <strong id="readingPercentage">0%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="readingProgressBar"></div>
+                            </div>
+                        </div>
+
+                    </aside>
+
+
+                    <!-- BOOK -->
+                    <div class="book-stage">
+
+                        <div class="book-toolbar">
+
+                            <span id="currentChapterLabel">
+                                COURSE COLLECTION
+                            </span>
+
+                            <button type="button"
+                                    id="bookmarkButton"
+                                    class="bookmark-button">
+                                <i data-lucide="bookmark"></i>
+                                Bookmark
+                            </button>
+
+                        </div>
+
+
+                        <div class="book" id="interactiveBook">
+
+                            <div class="book-page left-page" id="leftPage">
+                                <div class="page-content">
+                                    <p class="empty-reader-message">
+                                        Your book will appear here.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="book-page right-page" id="rightPage">
+                                <div class="page-content">
+                                    <p class="empty-reader-message">
+                                        Select a chapter to begin reading.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="book-navigation">
+
+                            <button type="button"
+                                    id="previousPage"
+                                    class="page-navigation-button"
+                                    disabled>
+                                <i data-lucide="chevron-left"></i>
+                                Previous
+                            </button>
+
+                            <span id="pageIndicator">Page 0 of 0</span>
+
+                            <button type="button"
+                                    id="nextPage"
+                                    class="page-navigation-button"
+                                    disabled>
+                                Next
+                                <i data-lucide="chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                        <p class="reader-hint">
+                            You can also use your keyboard arrow keys
+                            or swipe on touch screens to turn pages.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUIZ -->
+            <section class="course-quiz-section" id="courseQuiz" hidden>
+
+                <div class="quiz-heading">
+                    <span class="course-label">TEST YOUR UNDERSTANDING</span>
+                    <h2 id="quizTitle">Volume Knowledge Quiz</h2>
+                    <p id="quizDescription">
+                        Answer the questions based on the volume you have read.
+                    </p>
+                </div>
+
+                <div class="quiz-progress-container">
+
+                    <div class="quiz-progress-info">
+                        <span id="quizQuestionNumber">Question 1 of 70</span>
+                        <span id="quizProgressPercentage">0%</span>
+                    </div>
+
+                    <div class="quiz-progress-track">
+                        <div id="quizProgressBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="quiz-card" id="quizCard">
+
+                    <div id="quizQuestionContent">
+                        <p class="empty-reader-message">
+                            Your quiz will appear here after completing
+                            the corresponding volume.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="quiz-navigation">
+
+                    <button type="button"
+                            id="previousQuestion"
+                            disabled>
+                        <i data-lucide="chevron-left"></i>
+                        Previous
+                    </button>
+
+                    <button type="button"
+                            id="nextQuestion">
+                        Next
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+
+                </div>
+
+                <div class="quiz-result" id="quizResult" hidden>
+                    <i data-lucide="trophy"></i>
+                    <h2>Quiz Completed!</h2>
+                    <p id="quizScore"></p>
+                    <div id="courseRecommendations"></div>
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="course-footer">
+                <p>
+                    © 2026 FuturePath. All Rights Reserved.
+                </p>
+                <span>Your future begins with what you discover today.</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script th:src="@{/js/courses.js}"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details | FuturePath</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f9e5f2, #f1e2f8, #e5dcf6);
+            color: #49305f;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7951a4;
+            text-decoration: none;
+            margin-bottom: 22px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #a33bc0;
+            transform: translateX(-3px);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #ead8f2;
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 0 12px 35px rgba(91, 53, 121, 0.10);
+        }
+
+        .header {
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            color: #49305f;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .header p {
+            color: #8c7b9d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .detail-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #faf5fc, #f3eafa);
+            border: 1px solid #eadcf1;
+            border-radius: 14px;
+            min-width: 0;
+            transition: 0.2s ease;
+        }
+
+        .detail-item:hover {
+            border-color: #d3b2e5;
+            transform: translateY(-2px);
+        }
+
+        .detail-item > span:first-child {
+            display: block;
+            color: #947ba9;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .detail-item strong {
+            color: #49305f;
+            font-size: 14px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .active {
+            background: #eadcf5;
+            color: #7547a7;
+        }
+
+        .suspended {
+            background: #f9dce8;
+            color: #b94d78;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid #eee2f3;
+        }
+
+        button {
+            border: none;
+            min-height: 43px;
+            padding: 0 20px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .suspend {
+            background: linear-gradient(135deg, #f5a6b0, #e77d91);
+            color: #713449;
+        }
+
+        .suspend:hover {
+            background: linear-gradient(135deg, #ee929f, #d96880);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(199, 90, 118, 0.18);
+        }
+
+        .activate {
+            background: linear-gradient(135deg, #d8bce9, #a987cb);
+            color: #49305f;
+        }
+
+        .activate:hover {
+            background: linear-gradient(135deg, #cba8e1, #9872bd);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(117, 71, 167, 0.18);
+        }
+
+        .delete {
+            background: #f8e2ed;
+            color: #b94d78;
+            border: 1px solid #f0c8da;
+        }
+
+        .delete:hover {
+            background: #f3cbdc;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            .card {
+                padding: 24px 19px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .actions form,
+            .actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back-link" th:href="@{/admin/students}">
+        ← Back to Student Accounts
+    </a>
+
+    <div class="card">
+
+        <div class="header">
+            <h1>Student Details</h1>
+            <p>View and manage this student's account information.</p>
+        </div>
+
+        <div class="details">
+
+            <div class="detail-item">
+                <span>Student ID</span>
+                <strong th:text="${student.id}">1</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Full Name</span>
+                <strong th:text="${student.fullName}">Student Name</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email Address</span>
+                <strong th:text="${student.email}">student@email.com</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Course</span>
+                <strong th:text="${student.course != null and !student.course.isBlank() ? student.course : 'Undecided'}">
+                    Undecided
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>School</span>
+                <strong th:text="${student.school != null and !student.school.isBlank() ? student.school : 'Not provided'}">
+                    Not provided
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Account Status</span>
+                <strong>
+                    <span th:class="${student.accountStatus == 'ACTIVE' ? 'status active' : 'status suspended'}"
+                          th:text="${student.accountStatus}">
+                        ACTIVE
+                    </span>
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Registration Date</span>
+                <strong th:text="${student.registeredAt != null ? #temporals.format(student.registeredAt, 'MMMM dd, yyyy - hh:mm a') : 'Not available'}">
+                    Registration date
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <form th:if="${student.accountStatus == 'ACTIVE'}"
+                  th:action="@{/admin/students/{id}/status(id=${student.id})}"
+                  method="post">
+
+                <input type="hidden" name="status" value="SUSPENDED">
+
+                <button type="submit" class="suspend">
+                    Suspend Account
+                </button>
+            </form>
+
+            <form th:if="${student.accountStatus == 'SUSPENDED'}"
+                  th:action="@{/admin/students/{id}/status(id=${student.id})}"
+                  method="post">
+
+                <input type="hidden" name="status" value="ACTIVE">
+
+                <button type="submit" class="activate">
+                    Activate Account
+                </button>
+            </form>
+
+            <form th:action="@{/admin/students/{id}/delete(id=${student.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this student account?');">
+
+                <button type="submit" class="delete">
+                    Delete Student
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
