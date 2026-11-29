@@ -1,4 +1,3 @@
-
 package com.futurepath.config;
 
 import java.io.InputStream;
@@ -18,30 +17,41 @@ public class AdminConfig {
     private final String adminEmail;
     private final String adminPasswordHash;
 
-    public AdminConfig(@Value("${admin.email:}") String adminEmail) {
+    public AdminConfig(
+            @Value("${admin.email:}") String adminEmail,
+            @Value("${admin.password-hash:}") String configuredPasswordHash) {
+
         this.adminEmail = adminEmail;
 
-        Properties properties = new Properties();
+        String passwordHash = configuredPasswordHash;
 
-        Path file = Path.of(
-            System.getProperty("user.home"),
-            ".futurepath-admin.properties"
-        );
+        // Use the local credentials file only when no environment hash exists.
+        if (passwordHash == null || passwordHash.isBlank()) {
 
-        try {
-            if (Files.exists(file)) {
-                try (InputStream input = Files.newInputStream(file)) {
-                    properties.load(input);
-                }
-            }
-        } catch (Exception e) {
-            throw new IllegalStateException(
-                "Could not load FuturePath admin credentials.", e
+            Properties properties = new Properties();
+
+            Path file = Path.of(
+                System.getProperty("user.home"),
+                ".futurepath-admin.properties"
             );
+
+            try {
+                if (Files.exists(file)) {
+                    try (InputStream input = Files.newInputStream(file)) {
+                        properties.load(input);
+                    }
+                }
+            } catch (Exception e) {
+                throw new IllegalStateException(
+                    "Could not load FuturePath admin credentials.", e
+                );
+            }
+
+            passwordHash =
+                properties.getProperty("admin.password-hash", "");
         }
 
-        this.adminPasswordHash =
-            properties.getProperty("admin.password-hash", "");
+        this.adminPasswordHash = passwordHash;
     }
 
     @Bean
